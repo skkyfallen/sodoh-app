@@ -11,7 +11,7 @@ export function EmptyState({ title, body, action, className }: Props) {
   return (
     <div
       className={cn(
-        "flex flex-col items-start gap-3 rounded-[18px] border border-dashed border-[var(--border)] bg-[var(--surface-soft)] px-6 py-10",
+        "flex flex-col items-start gap-stack rounded-[16px] border border-dashed border-[var(--border)] bg-[var(--surface-soft)] px-inset-loose py-inset-xl",
         className
       )}
     >
@@ -26,7 +26,7 @@ export function AdminEmptyState({ title, body, action, className }: Props) {
   return (
     <div
       className={cn(
-        "flex flex-col items-start gap-3 rounded-[12px] border border-dashed border-[var(--admin-border)] bg-[var(--admin-page)] px-6 py-10",
+        "flex flex-col items-start gap-stack rounded-[12px] border border-dashed border-[var(--admin-border)] bg-[var(--admin-page)] px-inset-loose py-inset-xl",
         className
       )}
     >

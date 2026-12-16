@@ -4,31 +4,31 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { createClient } from "@/lib/supabase/client";
 import type { Tables } from "@/types/database";
-import Alert from "@mui/material/Alert";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Checkbox from "@mui/material/Checkbox";
-import Chip from "@mui/material/Chip";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogTitle from "@mui/material/DialogTitle";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import FormHelperText from "@mui/material/FormHelperText";
-import IconButton from "@mui/material/IconButton";
-import Paper from "@mui/material/Paper";
-import Snackbar from "@mui/material/Snackbar";
-import Stack from "@mui/material/Stack";
-import Switch from "@mui/material/Switch";
-import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
-import TableCell from "@mui/material/TableCell";
-import TableContainer from "@mui/material/TableContainer";
-import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
+import { toast } from "sonner";
 import { MdCloudUpload, MdClose } from "react-icons/md";
+import { Alert } from "@/components/ui/alert";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { CheckboxField } from "@/components/ui/checkbox";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Textarea } from "@/components/ui/textarea";
 
 type Product = Tables<"products">;
 
@@ -97,7 +97,7 @@ function ImageUploader({ currentUrl, onUploaded }: ImageUploaderProps) {
     const ext = file.name.split(".").pop() ?? "jpg";
     const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
 
-    if (path.includes('..')) {
+    if (path.includes("..")) {
       throw new Error("Invalid path");
     }
 
@@ -121,104 +121,104 @@ function ImageUploader({ currentUrl, onUploaded }: ImageUploaderProps) {
     // Extract the file path from the public URL
     const path = currentUrl.split(`/${BUCKET}/`)[1];
     if (path) {
-      if (path.includes('..')) throw new Error('Invalid path');
+      if (path.includes("..")) throw new Error("Invalid path");
       await supabase.storage.from(BUCKET).remove([path]);
     }
     onUploaded("");
   };
 
+  const previewSrc = (() => {
+    if (currentUrl.startsWith("/") && !currentUrl.startsWith("//") && !currentUrl.includes("\\")) return currentUrl;
+    try {
+      const url = new URL(currentUrl);
+      return url.protocol === "https:" && url.hostname ? currentUrl : "/images/produce-fields.jpg";
+    } catch {
+      return "/images/produce-fields.jpg";
+    }
+  })();
+
   return (
-    <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
-      <Typography component="label" variant="subtitle2" sx={{ fontWeight: 600 }}>
-        Product image
-      </Typography>
+    <div className="grid gap-stack">
+      <Label htmlFor="product-image-input">Product image</Label>
 
       {currentUrl ? (
-        <Box
-          sx={{
-            position: "relative",
-            aspectRatio: "16 / 9",
-            width: "100%",
-            overflow: "hidden",
-            borderRadius: 2,
-            border: (theme) => `1px solid ${theme.palette.admin.border}`,
-            bgcolor: "#f1f5f9",
-          }}
-        >
-          <Image src={(() => { if (currentUrl.startsWith("/") && !currentUrl.startsWith("//") && !currentUrl.includes("\\")) return currentUrl; try { const url = new URL(currentUrl); return url.protocol === "https:" && url.hostname ? currentUrl : "/images/produce-fields.jpg"; } catch { return "/images/produce-fields.jpg"; } })()} alt="Product preview" fill sizes="(max-width: 768px) 100vw, 500px" style={{ objectFit: "cover" }} />
-          <Box sx={{ position: "absolute", inset: 0, display: "flex", alignItems: "flex-end", justifyContent: "flex-end", gap: 1, p: 1 }}>
+        <div className="relative aspect-video w-full overflow-hidden rounded-[12px] border border-[var(--admin-border)] bg-[var(--surface-muted)]">
+          <Image
+            src={previewSrc}
+            alt="Product preview"
+            fill
+            sizes="(max-width: 768px) 100vw, 500px"
+            className="object-cover"
+          />
+          <div className="absolute inset-0 flex items-end justify-end gap-inline p-inset">
             <Button
               type="button"
-              variant="contained"
-              color="inherit"
+              variant="outline"
               onClick={handleRemove}
               disabled={uploading}
-              sx={{ minHeight: 44, borderRadius: 999, color: "#b42323", bgcolor: "rgba(255,255,255,0.95)" }}
+              className="rounded-full bg-white/95 text-[var(--danger)] hover:bg-white hover:text-[var(--danger)]"
             >
               Remove
             </Button>
             <Button
               type="button"
-              variant="contained"
-              color="inherit"
+              variant="outline"
               onClick={() => inputRef.current?.click()}
               disabled={uploading}
-              sx={{ minHeight: 44, borderRadius: 999, bgcolor: "rgba(255,255,255,0.95)" }}
+              className="rounded-full bg-white/95 hover:bg-white"
             >
               {uploading ? "Uploading…" : "Replace"}
             </Button>
-          </Box>
-        </Box>
+          </div>
+        </div>
       ) : (
         <Button
           type="button"
-          variant="outlined"
+          variant="outline"
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
-          sx={{
-            width: "100%",
-            aspectRatio: "16 / 9",
-            flexDirection: "column",
-            gap: 0.5,
-            borderStyle: "dashed",
-            textTransform: "none",
-            color: (theme) => theme.palette.admin.muted,
-            borderColor: (theme) => theme.palette.admin.border,
-          }}
+          className="aspect-video w-full flex-col gap-inline rounded-[12px] border-dashed py-inset-loose text-[var(--admin-muted)] hover:bg-[var(--admin-page)]"
         >
           {uploading ? (
-            <Typography variant="body2" sx={{ fontWeight: 600 }}>Uploading…</Typography>
+            <span className="text-sm font-semibold">Uploading…</span>
           ) : (
             <>
-              <MdCloudUpload aria-hidden="true" size="1.75rem" />
-              <Typography variant="body2" sx={{ fontWeight: 600 }}>Click to upload image</Typography>
-              <Typography variant="caption">PNG, JPG, WEBP — max 50 MB</Typography>
+              <MdCloudUpload aria-hidden="true" className="size-7" />
+              <span className="text-sm font-semibold">Click to upload image</span>
+              <span className="text-xs font-normal">PNG, JPG, WEBP — max 50 MB</span>
             </>
           )}
         </Button>
       )}
 
-      {uploading && currentUrl && <Typography role="status" variant="body2" color="text.secondary">Uploading replacement image…</Typography>}
-      {error && <Alert severity="error">{error} You can choose another image and try again.</Alert>}
+      {uploading && currentUrl && (
+        <p role="status" className="text-sm text-[var(--admin-muted)]">
+          Uploading replacement image…
+        </p>
+      )}
+      {error && (
+        <Alert variant="error" role="alert">
+          {error} You can choose another image and try again.
+        </Alert>
+      )}
 
       <input
         ref={inputRef}
+        id="product-image-input"
         type="file"
         accept="image/*"
-        hidden
+        className="hidden"
         onChange={(e) => {
           const file = e.target.files?.[0];
           if (file) handleFile(file);
           e.target.value = "";
         }}
       />
-    </Box>
+    </div>
   );
 }
 
 // ─── Products manager ────────────────────────────────────────────────────────
-
-type Notice = { message: string; severity: "success" | "error" };
 
 export default function ProductsManager({ initialProducts }: Props) {
   const [products, setProducts] = useState<Product[]>(initialProducts);
@@ -233,7 +233,6 @@ export default function ProductsManager({ initialProducts }: Props) {
     is_active: boolean;
     public_reviewed: boolean;
   } | null>(null);
-  const [notice, setNotice] = useState<Notice | null>(null);
   const editorHeadingRef = useRef<HTMLHeadingElement>(null);
   const dialogContentRef = useRef<HTMLDivElement>(null);
   const dialogOpen = editing !== null;
@@ -246,7 +245,6 @@ export default function ProductsManager({ initialProducts }: Props) {
 
   const openNew = () => {
     setSaveError(null);
-    setNotice(null);
     setJustSaved(false);
     setSavedSnapshot(null);
     setEditing({
@@ -261,7 +259,6 @@ export default function ProductsManager({ initialProducts }: Props) {
 
   const openEdit = (p: Product) => {
     setSaveError(null);
-    setNotice(null);
     setJustSaved(false);
     setSavedSnapshot(null);
     setEditing({ ...p });
@@ -279,7 +276,7 @@ export default function ProductsManager({ initialProducts }: Props) {
   const backToForm = () => {
     setJustSaved(false);
     setSavedSnapshot(null);
-    focusFirstField();
+    window.requestAnimationFrame(focusFirstField);
   };
 
   const addAnother = () => {
@@ -294,12 +291,7 @@ export default function ProductsManager({ initialProducts }: Props) {
       updated_at: "",
     } as Product);
     setIsNew(true);
-    focusFirstField();
-  };
-
-  const handleNoticeClose = (_event?: unknown, reason?: string) => {
-    if (reason === "clickaway") return;
-    setNotice(null);
+    window.requestAnimationFrame(focusFirstField);
   };
 
   const handleSave = async () => {
@@ -332,7 +324,7 @@ export default function ProductsManager({ initialProducts }: Props) {
         is_active: saved.is_active ?? true,
         public_reviewed: saved.public_reviewed ?? false,
       });
-      setNotice({ message: `Product added: ${saved.title}`, severity: "success" });
+      toast.success(`Product added: ${saved.title}`);
     } else {
       const { created_at: _c, updated_at: _u, ...rest } = editing;
       void _c; void _u;
@@ -351,32 +343,30 @@ export default function ProductsManager({ initialProducts }: Props) {
         is_active: editing.is_active ?? true,
         public_reviewed: editing.public_reviewed ?? false,
       });
-      setNotice({ message: `Changes saved: ${editing.title}`, severity: "success" });
+      toast.success(`Changes saved: ${editing.title}`);
     }
 
     setSaving(false);
     setJustSaved(true);
-    requestAnimationFrame(() => editorHeadingRef.current?.focus());
+    window.requestAnimationFrame(() => editorHeadingRef.current?.focus());
   };
 
   const handleDelete = async (id: string) => {
     if (!confirm("Delete this product?")) return;
-    setNotice(null);
     setPendingId(id);
     try {
       const { error } = await supabase.from("products").delete().eq("id", id);
       if (error) throw error;
       setProducts((prev) => prev.filter((p) => p.id !== id));
-      setNotice({ message: "Product deleted.", severity: "success" });
+      toast.success("Product deleted.");
     } catch {
-      setNotice({ message: "This product could not be deleted. Check your connection and try again.", severity: "error" });
+      toast.error("This product could not be deleted. Check your connection and try again.");
     } finally {
       setPendingId(null);
     }
   };
 
   const handleToggle = async (id: string, current: boolean) => {
-    setNotice(null);
     setPendingId(id);
     try {
       const { error } = await supabase
@@ -388,106 +378,99 @@ export default function ProductsManager({ initialProducts }: Props) {
         prev.map((p) => (p.id === id ? { ...p, is_active: !current } : p))
       );
       const toggled = products.find((p) => p.id === id);
-      setNotice({
-        message: !current ? `Product shown: ${toggled?.title ?? ""}`.trim() : `Product hidden: ${toggled?.title ?? ""}`.trim(),
-        severity: "success",
-      });
+      toast.success(
+        !current
+          ? `Product shown: ${toggled?.title ?? ""}`.trim()
+          : `Product hidden: ${toggled?.title ?? ""}`.trim()
+      );
     } catch {
-      setNotice({ message: "This product could not be updated. Check your connection and try again.", severity: "error" });
+      toast.error("This product could not be updated. Check your connection and try again.");
     } finally {
       setPendingId(null);
     }
   };
 
   return (
-    <Box>
-      <Button type="button" variant="contained" onClick={openNew} sx={{ mb: 3, minHeight: 44 }}>
-        <Box component="span" aria-hidden="true" sx={{ fontSize: "1.125rem", lineHeight: 1, mr: 1.5 }}>
-          +
-        </Box>
+    <div>
+      <Button type="button" onClick={openNew} className="mb-inset-loose">
+        <span aria-hidden="true" className="text-lg leading-none">+</span>
         Add product
       </Button>
 
-      <Snackbar
-        open={notice !== null}
-        autoHideDuration={notice?.severity === "error" ? null : 5000}
-        onClose={handleNoticeClose}
-        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-      >
-        <Alert severity={notice?.severity ?? "success"} onClose={() => setNotice(null)} sx={{ width: "100%" }}>
-          {notice?.message}
-        </Alert>
-      </Snackbar>
-
-      <TableContainer component={Paper} elevation={0} sx={{ border: (theme) => `1px solid ${theme.palette.admin.border}` }}>
-        <Table size="medium" aria-label="Products">
-          <TableHead>
+      <div className="overflow-hidden rounded-[12px] border border-[var(--admin-border)] bg-[var(--admin-surface)]">
+        <Table aria-label="Products">
+          <TableHeader>
             <TableRow>
-              <TableCell sx={{ fontWeight: 600 }}>Order</TableCell>
-              <TableCell sx={{ fontWeight: 600 }}>Product</TableCell>
-              <TableCell sx={{ fontWeight: 600 }}>Region</TableCell>
-              <TableCell sx={{ fontWeight: 600 }}>Active</TableCell>
-              <TableCell sx={{ fontWeight: 600 }}>Review</TableCell>
-              <TableCell align="right" sx={{ fontWeight: 600 }}>Actions</TableCell>
+              <TableHead>Order</TableHead>
+              <TableHead>Product</TableHead>
+              <TableHead>Region</TableHead>
+              <TableHead>Active</TableHead>
+              <TableHead>Review</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
-          </TableHead>
+          </TableHeader>
           <TableBody>
             {products.map((p) => {
               const pending = pendingId === p.id;
               return (
-                <TableRow key={p.id} hover>
-                  <TableCell sx={{ color: "text.secondary", fontVariantNumeric: "tabular-nums" }}>{p.display_order}</TableCell>
-                  <TableCell sx={{ fontWeight: 600, overflowWrap: "break-word" }}>{p.title}</TableCell>
-                  <TableCell sx={{ color: "text.secondary", overflowWrap: "break-word" }}>{p.region}</TableCell>
+                <TableRow key={p.id}>
+                  <TableCell className="tabular-nums text-[var(--admin-muted)]">
+                    {p.display_order}
+                  </TableCell>
+                  <TableCell className="break-words font-semibold">{p.title}</TableCell>
+                  <TableCell className="break-words text-[var(--admin-muted)]">{p.region}</TableCell>
                   <TableCell>
-                    <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+                    <div className="flex items-center gap-inline">
                       <Switch
                         checked={p.is_active ?? true}
-                        onChange={() => handleToggle(p.id, p.is_active ?? true)}
+                        onCheckedChange={() => handleToggle(p.id, p.is_active ?? true)}
                         disabled={pendingId !== null}
-                        slotProps={{ input: { "aria-label": `${p.is_active ? "Hide" : "Show"} ${p.title}` } }}
-                        color="success"
+                        aria-label={`${p.is_active ? "Hide" : "Show"} ${p.title}`}
                       />
-                      <Typography variant="caption" sx={{ fontWeight: 600 }} role={pending ? "status" : undefined}>
+                      <span
+                        className="text-xs font-semibold"
+                        role={pending ? "status" : undefined}
+                      >
                         {pending ? "Updating…" : p.is_active ? "Active" : "Hidden"}
-                      </Typography>
-                    </Stack>
+                      </span>
+                    </div>
                   </TableCell>
                   <TableCell>
-                    <Chip
-                      size="small"
-                      label={p.public_reviewed ? "Approved" : "Needs review"}
-                      color={p.public_reviewed ? "success" : "default"}
-                    />
+                    <Badge variant={p.public_reviewed ? "success" : "neutral"}>
+                      {p.public_reviewed ? "Approved" : "Needs review"}
+                    </Badge>
                   </TableCell>
-                  <TableCell align="right">
-                    <Stack direction="row" spacing={0.5} sx={{ justifyContent: "flex-end", flexWrap: "wrap" }}>
+                  <TableCell className="text-right">
+                    <div className="flex flex-wrap justify-end gap-inline-tight">
                       <Button
                         type="button"
+                        variant="ghost"
+                        size="sm"
                         onClick={() => openEdit(p)}
                         disabled={pendingId !== null}
-                        sx={{ minHeight: 44, minWidth: 44, color: "primary.main", fontWeight: 600 }}
+                        className="text-[var(--brand)] hover:bg-[var(--surface-soft)] hover:text-[var(--brand-hover)]"
                       >
                         Edit
                       </Button>
                       <Button
                         type="button"
-                        color="error"
+                        variant="ghost"
+                        size="sm"
                         onClick={() => handleDelete(p.id)}
                         disabled={pendingId !== null}
-                        sx={{ minHeight: 44, minWidth: 44, fontWeight: 600 }}
+                        className="text-[var(--danger)] hover:bg-[#fef2f2] hover:text-[var(--danger)]"
                       >
                         {pending ? "Deleting…" : "Delete"}
                       </Button>
-                    </Stack>
+                    </div>
                   </TableCell>
                 </TableRow>
               );
             })}
             {products.length === 0 && (
               <TableRow>
-                <TableCell colSpan={6}>
-                  <Alert severity="info" sx={{ my: 1 }}>
+                <TableCell colSpan={6} className="py-inset-relaxed">
+                  <Alert variant="info">
                     No products yet. Add a product to start building the catalogue.
                   </Alert>
                 </TableCell>
@@ -495,175 +478,174 @@ export default function ProductsManager({ initialProducts }: Props) {
             )}
           </TableBody>
         </Table>
-      </TableContainer>
+      </div>
 
       <Dialog
         open={dialogOpen}
-        onClose={(_event, reason) => {
-          if (reason === "backdropClick" || reason === "escapeKeyDown") close();
+        onOpenChange={(nextOpen) => {
+          if (!nextOpen) close();
         }}
-        aria-labelledby="product-editor-title"
-        fullWidth
-        maxWidth="sm"
       >
-        <DialogTitle
-          id="product-editor-title"
-          ref={editorHeadingRef}
-          tabIndex={-1}
-          sx={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 2, "&:focus": { outline: "none" } }}
-        >
-          {justSaved ? (isNew ? "Product added" : "Changes saved") : isNew ? "Add product" : "Edit product"}
-          <IconButton
-            type="button"
-            onClick={close}
-            disabled={saving}
-            aria-label="Close product editor"
-            sx={{ width: 44, height: 44 }}
-          >
-            <MdClose aria-hidden="true" />
-          </IconButton>
-        </DialogTitle>
+        <DialogContent showCloseButton={false} className="max-w-[560px] gap-0 p-0" aria-describedby={undefined}>
+          <div className="flex items-start justify-between gap-inset-relaxed px-inset-loose pt-inset-loose">
+            <DialogHeader>
+              <DialogTitle
+                id="product-editor-title"
+                ref={editorHeadingRef}
+                tabIndex={-1}
+                className="outline-none"
+              >
+                {justSaved
+                  ? isNew
+                    ? "Product added"
+                    : "Changes saved"
+                  : isNew
+                    ? "Add product"
+                    : "Edit product"}
+              </DialogTitle>
+            </DialogHeader>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={close}
+              disabled={saving}
+              aria-label="Close product editor"
+              className="shrink-0 rounded-full"
+            >
+              <MdClose aria-hidden="true" className="size-5" />
+            </Button>
+          </div>
 
-        {justSaved && savedSnapshot ? (
-          <>
-            <DialogContent dividers>
-              <Stack spacing={2} role="status">
-                <Typography variant="body2" color="text.secondary">
+          {justSaved && savedSnapshot ? (
+            <>
+              <div className="grid gap-inset-relaxed px-inset-loose py-inset-xl" role="status">
+                <p className="text-sm text-[var(--admin-muted)]">
                   {isNew ? "The product was added to the catalogue list." : "Your changes were saved."}
-                </Typography>
-                <Paper variant="outlined" sx={{ p: 2 }}>
-                  <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
+                </p>
+                <div className="rounded-[12px] border border-[var(--admin-border)] bg-[var(--surface)] p-inset-relaxed">
+                  <p className="text-base font-bold text-[var(--admin-ink)]">
                     {savedSnapshot.title}
-                  </Typography>
-                  <Stack direction="row" spacing={1} sx={{ mt: 1, flexWrap: "wrap" }}>
-                    <Chip
-                      size="small"
-                      label={savedSnapshot.is_active ? "Active" : "Hidden"}
-                      color={savedSnapshot.is_active ? "success" : "default"}
-                    />
-                    <Chip
-                      size="small"
-                      label={savedSnapshot.public_reviewed ? "Reviewed" : "Needs review"}
-                      color={savedSnapshot.public_reviewed ? "success" : "default"}
-                    />
-                  </Stack>
-                </Paper>
-              </Stack>
-            </DialogContent>
-            <DialogActions sx={{ px: 3, py: 2, flexDirection: { xs: "column-reverse", sm: "row" }, alignItems: "stretch", "& > *": { flex: { sm: "none" } } }}>
-              {isNew ? (
-                <>
-                  <Button type="button" onClick={close} sx={{ minHeight: 44 }}>
-                    Done
-                  </Button>
-                  <Button type="button" variant="contained" onClick={addAnother} sx={{ minHeight: 44 }}>
-                    Add another product
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button type="button" onClick={backToForm} sx={{ minHeight: 44 }}>
-                    Keep editing
-                  </Button>
-                  <Button type="button" variant="contained" onClick={close} autoFocus sx={{ minHeight: 44 }}>
-                    Done
-                  </Button>
-                </>
-              )}
-            </DialogActions>
-          </>
-        ) : (
-          <form
-            onSubmit={(event) => {
-              event.preventDefault();
-              void handleSave();
-            }}
-          >
-            <DialogContent dividers ref={dialogContentRef}>
-              <Stack spacing={2.5} sx={{ pt: 1 }}>
-                <TextField
-                  id="product-field-title"
-                  label="Title"
-                  required
-                  fullWidth
-                  value={String(editing?.title ?? "")}
-                  slotProps={{ htmlInput: { autoFocus: true } }}
-                  onChange={(e) => setEditing((prev) => (prev ? { ...prev, title: e.target.value } : prev))}
-                />
-                <TextField
-                  id="product-field-region"
-                  label="Region"
-                  fullWidth
-                  value={String(editing?.region ?? "")}
-                  onChange={(e) => setEditing((prev) => (prev ? { ...prev, region: e.target.value } : prev))}
-                />
-                <TextField
-                  id="product-field-display_order"
-                  label="Display Order"
-                  type="number"
-                  fullWidth
-                  value={String(editing?.display_order ?? "")}
-                  onChange={(e) => setEditing((prev) => (prev ? { ...prev, display_order: Number(e.target.value) } : prev))}
-                />
+                  </p>
+                  <div className="mt-inset flex flex-wrap gap-inline">
+                    <Badge variant={savedSnapshot.is_active ? "success" : "neutral"}>
+                      {savedSnapshot.is_active ? "Active" : "Hidden"}
+                    </Badge>
+                    <Badge variant={savedSnapshot.public_reviewed ? "success" : "neutral"}>
+                      {savedSnapshot.public_reviewed ? "Reviewed" : "Needs review"}
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+              <DialogFooter>
+                {isNew ? (
+                  <>
+                    <Button type="button" variant="ghost" onClick={close}>
+                      Done
+                    </Button>
+                    <Button type="button" onClick={addAnother}>
+                      Add another product
+                    </Button>
+                  </>
+                ) : (
+                  <>
+                    <Button type="button" variant="ghost" onClick={backToForm}>
+                      Keep editing
+                    </Button>
+                    <Button type="button" onClick={close} autoFocus>
+                      Done
+                    </Button>
+                  </>
+                )}
+              </DialogFooter>
+            </>
+          ) : (
+            <form
+              onSubmit={(event) => {
+                event.preventDefault();
+                void handleSave();
+              }}
+            >
+              <div ref={dialogContentRef} className="grid gap-inset-loose px-inset-loose py-inset-xl">
+                <div className="grid gap-stack">
+                  <Label htmlFor="product-field-title">Title</Label>
+                  <Input
+                    id="product-field-title"
+                    required
+                    autoFocus
+                    value={String(editing?.title ?? "")}
+                    onChange={(e) => setEditing((prev) => (prev ? { ...prev, title: e.target.value } : prev))}
+                  />
+                </div>
+                <div className="grid gap-stack">
+                  <Label htmlFor="product-field-region">Region</Label>
+                  <Input
+                    id="product-field-region"
+                    value={String(editing?.region ?? "")}
+                    onChange={(e) => setEditing((prev) => (prev ? { ...prev, region: e.target.value } : prev))}
+                  />
+                </div>
+                <div className="grid gap-stack">
+                  <Label htmlFor="product-field-display_order">Display Order</Label>
+                  <Input
+                    id="product-field-display_order"
+                    type="number"
+                    value={String(editing?.display_order ?? "")}
+                    onChange={(e) => setEditing((prev) => (prev ? { ...prev, display_order: Number(e.target.value) } : prev))}
+                  />
+                </div>
                 <ImageUploader
                   currentUrl={editing?.image_url ?? ""}
                   onUploaded={(url) => setEditing((prev) => (prev ? { ...prev, image_url: url } : prev))}
                 />
-                <TextField
-                  id="product-field-image_alt"
-                  label="Image Alt Text"
-                  fullWidth
-                  value={String(editing?.image_alt ?? "")}
-                  onChange={(e) => setEditing((prev) => (prev ? { ...prev, image_alt: e.target.value } : prev))}
-                />
-                <TextField
-                  id="product-field-description"
-                  label="Description"
-                  multiline
-                  rows={3}
-                  fullWidth
-                  value={String(editing?.description ?? "")}
-                  onChange={(e) => setEditing((prev) => (prev ? { ...prev, description: e.target.value } : prev))}
-                />
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      id="product-active"
-                      checked={editing?.is_active ?? true}
-                      onChange={(e) => setEditing((prev) => (prev ? { ...prev, is_active: e.target.checked } : prev))}
-                    />
-                  }
-                  label="Show on the public site"
-                />
-                <Box>
-                  <FormControlLabel
-                    control={
-                      <Checkbox
-                        id="product-reviewed"
-                        checked={editing?.public_reviewed ?? false}
-                        onChange={(e) => setEditing((prev) => (prev ? { ...prev, public_reviewed: e.target.checked } : prev))}
-                      />
-                    }
-                    label="Reviewed for public display"
+                <div className="grid gap-stack">
+                  <Label htmlFor="product-field-image_alt">Image Alt Text</Label>
+                  <Input
+                    id="product-field-image_alt"
+                    value={String(editing?.image_alt ?? "")}
+                    onChange={(e) => setEditing((prev) => (prev ? { ...prev, image_alt: e.target.value } : prev))}
                   />
-                  <FormHelperText sx={{ ml: 4 }}>
-                    Only approved products appear in the public catalogue.
-                  </FormHelperText>
-                </Box>
-                {saveError && <Alert severity="error">{saveError}</Alert>}
-              </Stack>
-            </DialogContent>
-            <DialogActions sx={{ px: 3, py: 2 }}>
-              <Button type="button" onClick={close} disabled={saving} sx={{ minHeight: 44 }}>
-                Cancel
-              </Button>
-              <Button type="submit" variant="contained" disabled={saving} aria-busy={saving} sx={{ minHeight: 44 }}>
-                {saving ? "Saving…" : "Save product"}
-              </Button>
-            </DialogActions>
-          </form>
-        )}
+                </div>
+                <div className="grid gap-stack">
+                  <Label htmlFor="product-field-description">Description</Label>
+                  <Textarea
+                    id="product-field-description"
+                    rows={3}
+                    value={String(editing?.description ?? "")}
+                    onChange={(e) => setEditing((prev) => (prev ? { ...prev, description: e.target.value } : prev))}
+                  />
+                </div>
+                <CheckboxField
+                  id="product-active"
+                  label="Show on the public site"
+                  checked={editing?.is_active ?? true}
+                  onCheckedChange={(checked) =>
+                    setEditing((prev) => (prev ? { ...prev, is_active: checked } : prev))
+                  }
+                />
+                <CheckboxField
+                  id="product-reviewed"
+                  label="Reviewed for public display"
+                  description="Only approved products appear in the public catalogue."
+                  checked={editing?.public_reviewed ?? false}
+                  onCheckedChange={(checked) =>
+                    setEditing((prev) => (prev ? { ...prev, public_reviewed: checked } : prev))
+                  }
+                />
+                {saveError && <Alert variant="error" role="alert">{saveError}</Alert>}
+              </div>
+              <DialogFooter>
+                <Button type="button" variant="ghost" onClick={close} disabled={saving}>
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={saving} aria-busy={saving}>
+                  {saving ? "Saving…" : "Save product"}
+                </Button>
+              </DialogFooter>
+            </form>
+          )}
+        </DialogContent>
       </Dialog>
-    </Box>
+    </div>
   );
 }

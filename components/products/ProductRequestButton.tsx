@@ -2,9 +2,8 @@
 
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import Button from "@mui/material/Button";
 import type { Product } from "@/types/content";
-import { sodohBrandOutlineButtonSx, sodohButtonBaseSx } from "@/components/sections/sodoh-mui";
+import { Button } from "@/components/ui/button";
 
 const ProductRequestDialog = dynamic(() => import("./ProductRequestDialog"), {
   loading: () => null,
@@ -34,8 +33,8 @@ export default function ProductRequestButton({ product }: Props) {
         ref={triggerRef}
         type="button"
         onClick={openDialog}
-        fullWidth
-        sx={[sodohButtonBaseSx, sodohBrandOutlineButtonSx, { minHeight: 44, fontSize: "0.875rem" }]}
+        variant="brandOutline"
+        className="w-full"
       >
         Request a quote
       </Button>

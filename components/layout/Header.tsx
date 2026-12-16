@@ -1,19 +1,14 @@
 "use client";
 
-import AppBar from "@mui/material/AppBar";
-import Toolbar from "@mui/material/Toolbar";
-import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
-import MenuIcon from "@mui/icons-material/Menu";
-import type { SxProps, Theme } from "@mui/material/styles";
-import HeaderMenu from "./HeaderMenu";
-import { BrandMark } from "./BrandMark";
-import NextLink from "@/components/mui/NextLink";
-import SodohCtaButton from "@/components/sections/SodohCtaButton";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { MdMenu } from "react-icons/md";
+import HeaderMenu from "./HeaderMenu";
+import { BrandMark } from "./BrandMark";
+import SodohCtaButton from "@/components/sections/SodohCtaButton";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { sodohButtonBaseSx } from "@/components/sections/sodoh-mui";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -23,10 +18,10 @@ const navLinks = [
 
 function Wordmark({ tone = "ink" }: { tone?: "ink" | "paper" }) {
   return (
-    <NextLink
+    <Link
       href="/"
       aria-label="Sodoh Nigeria Limited"
-      className="group flex min-h-[44px] items-center gap-3 rounded-md focus-visible:outline-offset-4"
+      className="group flex min-h-11 items-center gap-inset-relaxed rounded-[8px] focus-visible:outline-offset-4"
     >
       <BrandMark
         size={62}
@@ -45,64 +40,25 @@ function Wordmark({ tone = "ink" }: { tone?: "ink" | "paper" }) {
         </span>
         <span
           className={cn(
-            "mt-1.5 block text-[10px] font-semibold uppercase tracking-[0.28em]",
+            "mt-inline-tight block text-[10px] font-semibold uppercase tracking-[0.28em]",
             tone === "ink" ? "text-[var(--muted)]" : "text-white/60"
           )}
         >
           Nigeria Limited
         </span>
       </span>
-    </NextLink>
+    </Link>
   );
 }
 
-const desktopNavSx = (active: boolean): SxProps<Theme> => ({
-  ...sodohButtonBaseSx,
-  minHeight: 44,
-  paddingLeft: 1.75,
-  paddingRight: 1.75,
-  borderRadius: "10px",
-  fontSize: "1.0625rem",
-  backgroundColor: active ? "var(--brand)" : "transparent",
-  color: active ? "#ffffff" : "var(--body)",
-  boxShadow: "none",
-  "&:hover": {
-    backgroundColor: active ? "var(--brand-hover)" : "var(--surface-soft)",
-    color: active ? "#ffffff" : "var(--ink)",
-    boxShadow: "none",
-    transform: "none",
-  },
-});
-
-const slimNavSx = (active: boolean): SxProps<Theme> => ({
-  ...sodohButtonBaseSx,
-  minHeight: 40,
-  paddingLeft: 1.5,
-  paddingRight: 1.5,
-  borderRadius: "10px",
-  fontSize: "0.875rem",
-  backgroundColor: active ? "var(--brand)" : "transparent",
-  color: active ? "#ffffff" : "var(--body)",
-  boxShadow: "none",
-  "&:hover": {
-    backgroundColor: active ? "var(--brand-hover)" : "var(--surface-soft)",
-    color: active ? "#ffffff" : "var(--ink)",
-    boxShadow: "none",
-    transform: "none",
-  },
-});
-
-const menuTriggerSx: SxProps<Theme> = {
-  ...sodohButtonBaseSx,
-  display: { xs: "inline-flex", md: "none" },
-  minHeight: 48,
-  border: "1px solid var(--border-strong)",
-  color: "var(--ink)",
-  fontSize: "0.9375rem",
-  paddingLeft: 2,
-  paddingRight: 2,
-  "&:hover": { backgroundColor: "var(--surface-soft)" },
-};
+function navLinkClass(active: boolean, compact = false) {
+  return cn(
+    buttonVariants({ variant: active ? "primary" : "ghost", size: compact ? "sm" : "md" }),
+    "rounded-[10px] shadow-none hover:translate-y-0 hover:shadow-none",
+    compact ? "text-sm" : "min-h-11 px-inset-relaxed text-[17px]",
+    !active && "text-[var(--body)]"
+  );
+}
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -110,9 +66,7 @@ export default function Header() {
   const pathname = usePathname();
   const pastMastheadRef = useRef(false);
 
-  const openMenu = () => {
-    setMenuOpen(true);
-  };
+  const openMenu = () => setMenuOpen(true);
 
   // Reset pattern: close the menu when the route changes, adjusted during
   // render instead of in an effect.
@@ -145,22 +99,18 @@ export default function Header() {
     };
   }, []);
 
-  // Scroll locking, focus trapping, Escape/backdrop handling and focus
-  // restoration for the mobile menu are owned by the MUI Drawer in
-  // HeaderMenu (Modal behaviour), so no extra listeners live here.
-
   const slimVisible = pastMasthead && !menuOpen;
 
   return (
     <>
       {/* Utility strip — market info, full bleed */}
       <div className="bg-[#0c2418] text-white">
-        <div className="mx-auto flex h-10 max-w-[1440px] items-center justify-between gap-4 px-5 text-[13px] sm:px-8 md:px-12 lg:px-16">
+        <div className="mx-auto flex h-10 max-w-[1440px] items-center justify-between gap-inset-loose px-gutter-sm text-[13px] sm:px-gutter-md md:px-gutter-lg lg:px-gutter-xl">
           <p className="hidden truncate text-white/70 md:block">
             Abuja, Federal Capital Territory, Nigeria
           </p>
           <p className="truncate text-white/70 md:hidden">Abuja, Nigeria</p>
-          <div className="flex shrink-0 items-center gap-4">
+          <div className="flex shrink-0 items-center gap-inset-relaxed">
             <a
               href="mailto:info@sodohnigerialtd.com"
               className="hidden font-medium text-white/85 transition-colors hover:text-white sm:block"
@@ -168,7 +118,7 @@ export default function Header() {
               info@sodohnigerialtd.com
             </a>
             <span aria-hidden="true" className="hidden h-3 w-px bg-white/25 sm:block" />
-            <p className="flex items-center gap-2 font-semibold text-[#7be2a6]">
+            <p className="flex items-center gap-inline font-semibold text-[#7be2a6]">
               <span className="relative flex size-1.5">
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-[#7be2a6] opacity-70" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-[#7be2a6]" />
@@ -181,24 +131,23 @@ export default function Header() {
 
       {/* Masthead — static, oversized, editorial */}
       <div className="border-b border-[var(--border)] bg-[var(--page)]">
-        <div className="mx-auto flex max-w-[1440px] items-end justify-between gap-6 px-5 py-6 sm:px-8 md:px-12 md:py-8 lg:px-16">
+        <div className="mx-auto flex max-w-[1440px] items-end justify-between gap-inset-loose px-gutter-sm py-inset-loose sm:px-gutter-md md:px-gutter-lg md:py-inset-xl lg:px-gutter-xl">
           <Wordmark />
-          <nav aria-label="Main navigation" className="hidden items-center gap-1.5 md:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-inline md:flex">
             {navLinks.map((link) => {
               const active = pathname === link.href;
               return (
-                <Button
+                <Link
                   key={link.href}
-                  component={NextLink}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  sx={desktopNavSx(active)}
+                  className={navLinkClass(active)}
                 >
                   {link.label}
-                </Button>
+                </Link>
               );
             })}
-            <span className="ml-3 inline-flex">
+            <span className="ml-inset-relaxed inline-flex">
               <SodohCtaButton href="/contact" variant="dark">
                 Contact us
               </SodohCtaButton>
@@ -210,113 +159,74 @@ export default function Header() {
             aria-label="Open navigation menu"
             aria-expanded={menuOpen}
             aria-haspopup="dialog"
-            startIcon={<MenuIcon aria-hidden="true" />}
-            sx={menuTriggerSx}
+            variant="outline"
+            size="lg"
+            className="rounded-[12px] border-[var(--border-strong)] text-[15px] md:hidden"
           >
+            <MdMenu aria-hidden="true" />
             Menu
           </Button>
         </div>
       </div>
 
       {/* Slim bar — appears only after scrolling past the masthead */}
-      <AppBar
-        position="fixed"
-        elevation={0}
+      <header
         aria-hidden={!slimVisible}
-        sx={{
-          zIndex: 40,
-          backgroundColor: "color-mix(in srgb, var(--page) 95%, transparent)",
-          backdropFilter: "blur(12px)",
-          WebkitBackdropFilter: "blur(12px)",
-          borderBottom: "1px solid var(--border)",
-          boxShadow: "none",
-          color: "var(--ink)",
-          transition:
-            "opacity 300ms cubic-bezier(0.16,1,0.3,1), transform 300ms cubic-bezier(0.16,1,0.3,1), visibility 300ms",
-          ...(slimVisible
-            ? { opacity: 1, transform: "translateY(0)", visibility: "visible" }
-            : {
-                opacity: 0,
-                transform: "translateY(-100%)",
-                visibility: "hidden",
-                pointerEvents: "none",
-              }),
-        }}
+        className={cn(
+          "fixed inset-x-0 top-0 z-40 border-b border-[var(--border)] backdrop-blur-md transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          slimVisible
+            ? "visible translate-y-0 opacity-100"
+            : "invisible -translate-y-full opacity-0 pointer-events-none"
+        )}
+        style={{ backgroundColor: "color-mix(in srgb, var(--page) 95%, transparent)" }}
       >
-        <Toolbar
-          disableGutters
-          sx={{
-            width: "100%",
-            maxWidth: 1440,
-            mx: "auto",
-            minHeight: 64,
-            height: 64,
-            px: { xs: 2.5, sm: 4, md: 6, lg: 8 },
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: 2,
-          }}
-        >
-          <NextLink
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-inset-loose px-gutter-sm sm:px-gutter-md md:px-gutter-lg lg:px-gutter-xl">
+          <Link
             href="/"
             aria-label="Sodoh Nigeria Limited"
-            className="flex items-center gap-2.5 rounded-md focus-visible:outline-offset-4"
+            className="flex items-center gap-inset rounded-[8px] focus-visible:outline-offset-4"
           >
             <BrandMark size={42} variant="tile" />
             <span className="display-font text-xl font-bold tracking-[-0.04em] text-[var(--ink)]">
               Sodoh
             </span>
-          </NextLink>
-          <div className="flex items-center gap-2">
-            <nav aria-label="Quick navigation" className="hidden items-center gap-1 md:flex">
+          </Link>
+          <div className="flex items-center gap-inline">
+            <nav aria-label="Quick navigation" className="hidden items-center gap-inline-tight md:flex">
               {navLinks.map((link) => {
                 const active = pathname === link.href;
                 return (
-                  <Button
+                  <Link
                     key={link.href}
-                    component={NextLink}
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    sx={slimNavSx(active)}
+                    className={navLinkClass(active, true)}
                   >
                     {link.label}
-                  </Button>
+                  </Link>
                 );
               })}
             </nav>
             <SodohCtaButton href="/contact" variant="dark" size="sm">
               Contact us
             </SodohCtaButton>
-            <IconButton
+            <Button
               type="button"
               onClick={openMenu}
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
               aria-haspopup="dialog"
-              sx={{
-                width: 44,
-                height: 44,
-                display: { xs: "inline-flex", md: "none" },
-                borderRadius: "12px",
-                border: "1px solid var(--border)",
-                color: "var(--ink)",
-                transition:
-                  "background-color 240ms cubic-bezier(0.16,1,0.3,1), border-color 240ms",
-                "&:hover": { backgroundColor: "var(--surface-soft)" },
-              }}
+              variant="outline"
+              size="icon"
+              className="rounded-[12px] md:hidden"
             >
-              <MenuIcon aria-hidden="true" />
-            </IconButton>
+              <MdMenu aria-hidden="true" className="size-5" />
+            </Button>
           </div>
-        </Toolbar>
-      </AppBar>
+        </div>
+      </header>
 
-      <HeaderMenu
-        open={menuOpen}
-        pathname={pathname}
-        onClose={() => setMenuOpen(false)}
-      />
+      <HeaderMenu open={menuOpen} pathname={pathname} onClose={() => setMenuOpen(false)} />
     </>
   );
 }

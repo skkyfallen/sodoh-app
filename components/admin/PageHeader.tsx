@@ -1,6 +1,3 @@
-import Box from "@mui/material/Box";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
 import type { ReactNode } from "react";
 
 type PageHeaderProps = {
@@ -16,43 +13,18 @@ type PageHeaderProps = {
  */
 export default function PageHeader({ title, description, action }: PageHeaderProps) {
   return (
-    <Box
-      component="header"
-      sx={{
-        mb: 4,
-        pb: 2,
-        borderBottom: "1px solid var(--admin-border)",
-      }}
-    >
-      <Stack
-        direction={{ xs: "column", sm: "row" }}
-        spacing={2}
-        sx={{ alignItems: { sm: "flex-end" }, justifyContent: "space-between" }}
-      >
-        <Box sx={{ minWidth: 0 }}>
-          <Typography
-            component="h1"
-            variant="h4"
-            sx={{
-              fontWeight: 600,
-              letterSpacing: "-0.04em",
-              lineHeight: 1.08,
-              color: "var(--admin-ink)",
-            }}
-          >
+    <header className="mb-inset-loose border-b border-[var(--admin-border)] pb-inset">
+      <div className="flex flex-col gap-inset-relaxed sm:flex-row sm:items-end sm:justify-between">
+        <div className="min-w-0">
+          <h1 className="display-font text-3xl font-semibold leading-[1.08] tracking-[-0.04em] text-[var(--admin-ink)]">
             {title}
-          </Typography>
-          <Typography
-            variant="body2"
-            sx={{ mt: 0.5, maxWidth: "64ch", color: "var(--admin-muted)" }}
-          >
+          </h1>
+          <p className="mt-stack max-w-[64ch] text-sm leading-6 text-[var(--admin-muted)]">
             {description}
-          </Typography>
-        </Box>
-        {action ? (
-          <Box sx={{ flexShrink: 0 }}>{action}</Box>
-        ) : null}
-      </Stack>
-    </Box>
+          </p>
+        </div>
+        {action ? <div className="shrink-0">{action}</div> : null}
+      </div>
+    </header>
   );
 }

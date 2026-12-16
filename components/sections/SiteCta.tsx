@@ -11,14 +11,14 @@ type Props = {
 
 export function SiteCta({ heading, body, ctaText, ctaHref }: Props) {
   return (
-    <section className="border-t border-[var(--border)] bg-[var(--surface)] px-5 py-20 sm:px-8 md:px-12 md:py-28 lg:px-16">
+    <section className="border-t border-[var(--border)] bg-[var(--surface)] px-gutter-sm py-section-md sm:px-gutter-md md:px-gutter-lg md:py-section-lg lg:px-gutter-xl">
       <div className="mx-auto max-w-[1440px]">
         <AnimateIn>
           <h2 className="display-font max-w-[20ch] text-[clamp(2.6rem,6vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[var(--ink)] [text-wrap:balance]">
             {heading}
           </h2>
         </AnimateIn>
-        <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mt-inset-xl flex flex-col gap-inset-xl lg:flex-row lg:items-end lg:justify-between">
           <AnimateIn delay={0.1}>
             <p className="measure text-base leading-7 text-[var(--body)] md:text-lg md:leading-8">{body}</p>
           </AnimateIn>

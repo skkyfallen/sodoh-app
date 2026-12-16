@@ -24,10 +24,10 @@ export function ProductLedger({ products, showRequest = false, compact = false }
           <article
             key={product.id}
             id={`product-${product.slug}`}
-            className={`group grid scroll-mt-28 grid-cols-[1fr_auto] items-center gap-4 border-t border-[var(--border-strong)]/60 md:grid-cols-[1fr_auto_auto] ${compact ? "py-5 sm:gap-6 sm:py-6 md:gap-7" : "py-7 sm:gap-8 sm:py-8 md:gap-10"}`}
+            className={`group grid scroll-mt-section-lg grid-cols-[1fr_auto] items-center gap-inset-relaxed border-t border-[var(--border-strong)]/60 md:grid-cols-[1fr_auto_auto] ${compact ? "py-inset-relaxed sm:gap-inset-loose sm:py-inset-loose md:gap-inset-loose" : "py-inset-loose sm:gap-inset-loose sm:py-inset-xl md:gap-inset-xl"}`}
           >
             <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <div className="flex flex-wrap items-baseline gap-x-inset-relaxed gap-y-inline-tight">
                 <h3 className={`display-font font-semibold leading-tight tracking-[-0.03em] text-[var(--ink)] transition-colors group-hover:text-[var(--brand)] ${compact ? "text-2xl sm:text-3xl" : "text-[1.65rem] sm:text-4xl"}`}>
                   {showRequest ? (
                     product.title
@@ -45,7 +45,7 @@ export function ProductLedger({ products, showRequest = false, compact = false }
                 )}
               </div>
               {product.description && (
-                <p className={`max-w-[62ch] text-[var(--body)] ${compact ? "mt-1.5 text-sm leading-6" : "mt-2 text-[15px] leading-7"}`}>
+                <p className={`max-w-[62ch] text-[var(--body)] ${compact ? "mt-stack-tight text-sm leading-6" : "mt-stack text-[15px] leading-7"}`}>
                   {product.description}
                 </p>
               )}
@@ -69,7 +69,7 @@ export function ProductLedger({ products, showRequest = false, compact = false }
                   />
                 </span>
               ) : (
-                <span className="flex aspect-[4/3] items-end p-3 text-[13px] leading-5 text-[var(--muted)]">
+                <span className="flex aspect-[4/3] items-end p-inset text-[13px] leading-5 text-[var(--muted)]">
                   Product image not provided
                 </span>
               )}
@@ -82,7 +82,7 @@ export function ProductLedger({ products, showRequest = false, compact = false }
                 <Link
                   href={`/products#product-${product.slug}`}
                   aria-label={`View ${product.title}`}
-                  className="link-arrow inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-[15px] font-semibold text-[var(--brand)] hover:text-[var(--brand-hover)]"
+                  className="link-arrow inline-flex min-h-11 items-center gap-inline whitespace-nowrap text-[15px] font-semibold text-[var(--brand)] hover:text-[var(--brand-hover)]"
                 >
                   View <span aria-hidden="true" className="arrow">→</span>
                 </Link>

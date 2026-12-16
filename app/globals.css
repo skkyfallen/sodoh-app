@@ -3,6 +3,46 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  /* ── Global spacing system ──────────────────────────────────────────────
+     Base unit: 4px. Every token below is an integer multiple of 4px.
+     Named by Gestalt role so proximity and nesting stay consistent:
+       • inline-*  : proximity along a row (icon ↔ label, control ↔ control)
+       • stack-*   : proximity down a column (label ↔ helper, field ↔ field)
+       • inset-*   : enclosure inside a container (nested surfaces step down)
+       • gutter-*  : page-edge breathing room
+       • section-* : separation between major page regions
+  ──────────────────────────────────────────────────────────────────────── */
+  --spacing: 4px;
+
+  --spacing-inline-tight: 4px;   /* icon ↔ its label, tightly bound */
+  --spacing-inline: 8px;         /* adjacent inline controls, same group */
+  --spacing-inline-relaxed: 12px;/* button clusters, related meta */
+  --spacing-inline-loose: 16px;  /* related nav items */
+
+  --spacing-stack-tight: 4px;    /* title ↔ subtitle, label ↔ value */
+  --spacing-stack: 8px;          /* label ↔ helper, heading ↔ short copy */
+  --spacing-stack-relaxed: 12px; /* compact list rows, metadata pairs */
+  --spacing-stack-loose: 16px;   /* form field stack, body paragraphs */
+  --spacing-stack-xl: 24px;      /* groups nested inside a card */
+  --spacing-stack-2xl: 32px;     /* distinct blocks within a section */
+  --spacing-stack-3xl: 48px;     /* large editorial column separation */
+
+  --spacing-inset-tight: 8px;    /* compact nested row / chip */
+  --spacing-inset: 12px;         /* nested surface inside a card */
+  --spacing-inset-relaxed: 16px; /* compact panel, table cell block */
+  --spacing-inset-loose: 24px;   /* standard card / dialog padding */
+  --spacing-inset-xl: 32px;      /* large panel / hero inset */
+
+  --spacing-gutter-sm: 20px;     /* mobile page gutter */
+  --spacing-gutter-md: 32px;     /* small tablet page gutter */
+  --spacing-gutter-lg: 48px;     /* tablet page gutter */
+  --spacing-gutter-xl: 64px;     /* desktop page gutter */
+
+  --spacing-section-sm: 64px;    /* compact section rhythm (mobile) */
+  --spacing-section-md: 80px;    /* standard section rhythm (mobile) */
+  --spacing-section-lg: 112px;   /* desktop section rhythm */
+  --spacing-section-xl: 128px;   /* spacious hero / feature rhythm */
+
   --color-primary: #016936;
   --color-primary-deep: #014e29;
   --color-primary-ink: #064e3b;
@@ -18,7 +58,7 @@
 
   --radius-field-sm: 10px;
   --radius-field: 12px;
-  --radius-card: 18px;
+  --radius-card: 16px;
   --radius-media: 24px;
   --radius-crop: 24px 72px 24px 24px;
 
@@ -31,6 +71,16 @@
   --duration-base: 240ms;
   --duration-slow: 420ms;
   --duration-hero: 760ms;
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-foreground: var(--sidebar-active-foreground);
 }
 
 :root {
@@ -60,14 +110,20 @@
   --admin-border: #d3ddd5;
   --admin-sidebar: #0f2a1e;
   --admin-active: #d9f0e2;
+
+  --sidebar: var(--admin-sidebar);
+  --sidebar-foreground: #f2f8f4;
+  --sidebar-muted: rgb(255 255 255 / 62%);
+  --sidebar-border: rgb(255 255 255 / 14%);
+  --sidebar-accent: rgb(255 255 255 / 10%);
+  --sidebar-active: var(--admin-active);
+  --sidebar-active-foreground: #0b3b22;
+  --sidebar-width: 264px;
+  --sidebar-width-icon: 72px;
 }
 
 /* Light-only site: no OS-driven dark tokens. The .dark class is never
    applied, so dark: variants elsewhere are inert. */
-
-/* Box-sizing comes from Tailwind preflight. Do not re-declare it here:
-   an unlayered universal rule outranks MUI's layered input styles and
-   collapses MUI text fields (box-sizing content-box + input padding). */
 
 html {
   scroll-behavior: smooth;
@@ -110,13 +166,6 @@ summary {
   outline-offset: 3px;
 }
 
-/* MUI fields show focus with their own 2px notched outline; a second
-   outer ring reads as a rendering bug. */
-.MuiInputBase-input:focus-visible,
-.MuiSelect-select:focus-visible {
-  outline: none;
-}
-
 /* ——— signature surfaces ——— */
 .field-paper {
   background:
@@ -149,30 +198,8 @@ summary {
 }
 
 /* Menu animations stay in CSS so motion code is not needed on public pages. */
-.site-menu-open {
-  opacity: 1;
-  transform: translateY(0);
-  animation: site-menu-enter 320ms var(--ease-out) both;
-}
-
-.site-menu-closing {
-  opacity: 0;
-  transform: translateY(24px);
-  animation: site-menu-exit 320ms var(--ease-out) both;
-}
-
 .site-menu-link {
   animation: site-menu-link-enter 400ms var(--ease-out) both;
-}
-
-@keyframes site-menu-enter {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes site-menu-exit {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(24px); }
 }
 
 @keyframes site-menu-link-enter {
@@ -189,6 +216,113 @@ summary {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ——— shadcn primitive motion ——— */
+@keyframes shadcn-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes shadcn-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes shadcn-dialog-in {
+  from { opacity: 0; transform: translate(-50%, calc(-50% + 16px)) scale(0.98); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes shadcn-dialog-out {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, calc(-50% + 12px)) scale(0.99); }
+}
+@keyframes shadcn-sheet-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes shadcn-sheet-out-right {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+@keyframes shadcn-sheet-in-left {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes shadcn-sheet-out-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@keyframes shadcn-sheet-in-top {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+@keyframes shadcn-sheet-out-top {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+@keyframes shadcn-sheet-in-bottom {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes shadcn-sheet-out-bottom {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+@keyframes shadcn-content-in {
+  from { opacity: 0; height: 0; }
+  to { opacity: 1; height: var(--radix-accordion-content-height); }
+}
+@keyframes shadcn-content-out {
+  from { opacity: 1; height: var(--radix-accordion-content-height); }
+  to { opacity: 0; height: 0; }
+}
+
+.shadcn-overlay[data-state="open"] {
+  animation: shadcn-fade-in 200ms var(--ease-out) both;
+}
+.shadcn-overlay[data-state="closed"] {
+  animation: shadcn-fade-out 160ms var(--ease-out) both;
+}
+.shadcn-dialog[data-state="open"] {
+  animation: shadcn-dialog-in 240ms var(--ease-out) both;
+}
+.shadcn-dialog[data-state="closed"] {
+  animation: shadcn-dialog-out 180ms var(--ease-out) both;
+}
+.shadcn-sheet[data-state="open"][data-side="right"] {
+  animation: shadcn-sheet-in-right 280ms var(--ease-out) both;
+}
+.shadcn-sheet[data-state="closed"][data-side="right"] {
+  animation: shadcn-sheet-out-right 220ms var(--ease-out) both;
+}
+.shadcn-sheet[data-state="open"][data-side="left"] {
+  animation: shadcn-sheet-in-left 280ms var(--ease-out) both;
+}
+.shadcn-sheet[data-state="closed"][data-side="left"] {
+  animation: shadcn-sheet-out-left 220ms var(--ease-out) both;
+}
+.shadcn-sheet[data-state="open"][data-side="top"] {
+  animation: shadcn-sheet-in-top 320ms var(--ease-out) both;
+}
+.shadcn-sheet[data-state="closed"][data-side="top"] {
+  animation: shadcn-sheet-out-top 240ms var(--ease-out) both;
+}
+.shadcn-sheet[data-state="open"][data-side="bottom"] {
+  animation: shadcn-sheet-in-bottom 280ms var(--ease-out) both;
+}
+.shadcn-sheet[data-state="closed"][data-side="bottom"] {
+  animation: shadcn-sheet-out-bottom 220ms var(--ease-out) both;
+}
+.shadcn-accordion-content[data-state="open"] {
+  animation: shadcn-content-in 240ms var(--ease-out) both;
+}
+.shadcn-accordion-content[data-state="closed"] {
+  animation: shadcn-content-out 200ms var(--ease-out) both;
+}
+.shadcn-select-content[data-state="open"] {
+  animation: shadcn-fade-in 160ms var(--ease-out) both;
+}
+.shadcn-select-content[data-state="closed"] {
+  animation: shadcn-fade-out 120ms var(--ease-out) both;
+}
+
 /* ——— tactile controls ——— */
 .pressable {
   transition: transform var(--duration-base) var(--ease-out), background-color var(--duration-base), border-color var(--duration-base), box-shadow var(--duration-base);
@@ -203,7 +337,7 @@ summary {
 .link-arrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: var(--spacing-inline);
 }
 .link-arrow svg,
 .link-arrow .arrow {
@@ -232,7 +366,7 @@ summary {
 
 /* ——— admin workspace ——— */
 .admin-shell {
-  min-height: 100vh;
+  min-height: 100dvh;
   background: var(--admin-page);
   color: var(--admin-ink);
 }
@@ -251,19 +385,6 @@ summary {
   color: var(--admin-ink);
 }
 
-.admin-shell input:not([type="checkbox"]),
-.admin-shell textarea,
-.admin-shell select {
-  border-color: var(--admin-border);
-  background-color: var(--admin-surface);
-  color: var(--admin-ink);
-}
-
-.admin-shell input::placeholder,
-.admin-shell textarea::placeholder {
-  color: var(--admin-muted);
-}
-
 .admin-sidebar :focus-visible {
   outline-color: #d7f6e7;
 }
@@ -280,8 +401,6 @@ summary {
   }
 
   .hero-copy > *,
-  .site-menu-open,
-  .site-menu-closing,
   .site-menu-link,
   .contact-status-message,
   .page-enter {

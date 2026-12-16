@@ -11,14 +11,14 @@ export default function FeaturedProduce({ products }: Props) {
   const listed = products.slice(0, 3);
 
   return (
-    <section className="bg-[var(--surface)] px-5 py-20 sm:px-8 md:px-12 md:py-28 lg:px-16">
+    <section className="bg-[var(--surface)] px-gutter-sm py-section-md sm:px-gutter-md md:px-gutter-lg md:py-section-lg lg:px-gutter-xl">
       <div className="mx-auto max-w-[1320px]">
-        <AnimateIn className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <AnimateIn className="mb-inset-xl flex flex-col gap-inset-loose sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 className="display-font max-w-[16ch] text-[clamp(2.2rem,4.5vw,3.8rem)] font-semibold leading-[1.0] tracking-[-0.045em] text-[var(--ink)] [text-wrap:balance]">
               Browse the current produce catalogue.
             </h2>
-            <p className="mt-4 max-w-[55ch] text-[15px] leading-7 text-[var(--body)]">
+            <p className="mt-inset-relaxed max-w-[55ch] text-[15px] leading-7 text-[var(--body)]">
               See what is listed, then ask our team about availability and supply details.
             </p>
           </div>

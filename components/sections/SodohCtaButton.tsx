@@ -1,25 +1,16 @@
-"use client";
-
 import type { ReactNode } from "react";
-import Button from "@mui/material/Button";
-import NextLink from "@/components/mui/NextLink";
-import {
-  sodohBrandOutlineButtonSx,
-  sodohButtonBaseSx,
-  sodohButtonSizeSx,
-  sodohDarkButtonSx,
-  sodohOutlineLightButtonSx,
-  sodohPrimaryButtonSx,
-  type SodohButtonSize,
-} from "./sodoh-mui";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export type SodohCtaVariant = "primary" | "dark" | "outlineLight" | "brandOutline";
+export type SodohButtonSize = "sm" | "md" | "lg";
 
-const variantSx = {
-  primary: sodohPrimaryButtonSx,
-  dark: sodohDarkButtonSx,
-  outlineLight: sodohOutlineLightButtonSx,
-  brandOutline: sodohBrandOutlineButtonSx,
+const variantMap = {
+  primary: "primary",
+  dark: "dark",
+  outlineLight: "outlineLight",
+  brandOutline: "brandOutline",
 } as const;
 
 type SodohCtaButtonProps = {
@@ -32,9 +23,9 @@ type SodohCtaButtonProps = {
 };
 
 /**
- * Sodoh-styled MUI link button for the public site.
- * Server components (Hero, SiteCta, pages) render this client leaf
- * so pages stay server-rendered while CTAs get MUI behaviour.
+ * Sodoh-styled link button for the public site, built on the shadcn Button.
+ * Server components can render this directly; the Button uses Radix Slot
+ * to style the underlying Next.js link.
  */
 export default function SodohCtaButton({
   href,
@@ -46,13 +37,14 @@ export default function SodohCtaButton({
 }: SodohCtaButtonProps) {
   return (
     <Button
-      component={NextLink}
-      href={href}
-      aria-label={ariaLabel}
-      fullWidth={fullWidth}
-      sx={[sodohButtonBaseSx, variantSx[variant], sodohButtonSizeSx[size]]}
+      asChild
+      variant={variantMap[variant]}
+      size={size}
+      className={cn(fullWidth && "w-full")}
     >
-      {children}
+      <Link href={href} aria-label={ariaLabel}>
+        {children}
+      </Link>
     </Button>
   );
 }

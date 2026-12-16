@@ -1,49 +1,86 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-function TableShell({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return (
-    <div
-      className={cn(
-        "overflow-hidden rounded-[12px] border border-[var(--admin-border)] bg-[var(--admin-surface)]",
-        className
-      )}
-      {...props}
-    />
-  );
-}
-
-function TableScroller({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("overflow-x-auto", className)} {...props} />;
-}
-
-const AdminTable = React.forwardRef<HTMLTableElement, React.TableHTMLAttributes<HTMLTableElement>>(
+const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
-    <table ref={ref} className={cn("w-full text-sm", className)} {...props} />
+    <div className="relative w-full overflow-x-auto">
+      <table ref={ref} className={cn("w-full caption-bottom text-sm", className)} {...props} />
+    </div>
   )
 );
-AdminTable.displayName = "AdminTable";
+Table.displayName = "Table";
 
-function AdminTHead({ className, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) {
-  return <thead className={cn("bg-[var(--admin-page)]", className)} {...props} />;
-}
+const TableHeader = React.forwardRef<
+  HTMLTableSectionElement,
+  React.HTMLAttributes<HTMLTableSectionElement>
+>(({ className, ...props }, ref) => (
+  <thead ref={ref} className={cn("bg-[var(--admin-page)] [&_tr]:border-b", className)} {...props} />
+));
+TableHeader.displayName = "TableHeader";
 
-function AdminTH({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) {
-  return (
-    <th
+const TableBody = React.forwardRef<
+  HTMLTableSectionElement,
+  React.HTMLAttributes<HTMLTableSectionElement>
+>(({ className, ...props }, ref) => (
+  <tbody ref={ref} className={cn("[&_tr:last-child]:border-0", className)} {...props} />
+));
+TableBody.displayName = "TableBody";
+
+const TableFooter = React.forwardRef<
+  HTMLTableSectionElement,
+  React.HTMLAttributes<HTMLTableSectionElement>
+>(({ className, ...props }, ref) => (
+  <tfoot
+    ref={ref}
+    className={cn("border-t border-[var(--admin-border)] bg-[var(--admin-page)] font-medium", className)}
+    {...props}
+  />
+));
+TableFooter.displayName = "TableFooter";
+
+const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(
+  ({ className, ...props }, ref) => (
+    <tr
+      ref={ref}
       className={cn(
-        "whitespace-nowrap px-4 py-3 text-left text-[13px] font-semibold capitalize tracking-normal text-[var(--admin-muted)]",
+        "border-b border-[var(--admin-border)] transition-colors hover:bg-[var(--admin-page)]/60",
         className
       )}
       {...props}
     />
-  );
-}
+  )
+);
+TableRow.displayName = "TableRow";
 
-function AdminTD({ className, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) {
-  return (
-    <td className={cn("px-4 py-3 align-middle text-[var(--admin-ink)]", className)} {...props} />
-  );
-}
+const TableHead = React.forwardRef<
+  HTMLTableCellElement,
+  React.ThHTMLAttributes<HTMLTableCellElement>
+>(({ className, ...props }, ref) => (
+  <th
+    ref={ref}
+    className={cn(
+      "h-11 whitespace-nowrap px-inset-relaxed text-left align-middle text-[13px] font-semibold text-[var(--admin-muted)]",
+      className
+    )}
+    {...props}
+  />
+));
+TableHead.displayName = "TableHead";
 
-export { TableShell, TableScroller, AdminTable, AdminTHead, AdminTH, AdminTD };
+const TableCell = React.forwardRef<
+  HTMLTableCellElement,
+  React.TdHTMLAttributes<HTMLTableCellElement>
+>(({ className, ...props }, ref) => (
+  <td ref={ref} className={cn("px-inset-relaxed py-inset align-middle text-[var(--admin-ink)]", className)} {...props} />
+));
+TableCell.displayName = "TableCell";
+
+const TableCaption = React.forwardRef<
+  HTMLTableCaptionElement,
+  React.HTMLAttributes<HTMLTableCaptionElement>
+>(({ className, ...props }, ref) => (
+  <caption ref={ref} className={cn("mt-inset-relaxed text-sm text-[var(--admin-muted)]", className)} {...props} />
+));
+TableCaption.displayName = "TableCaption";
+
+export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption };

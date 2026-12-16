@@ -1,65 +1,64 @@
 "use client";
 
 import * as React from "react";
+import * as AccordionPrimitive from "@radix-ui/react-accordion";
+import { MdExpandMore } from "react-icons/md";
 import { cn } from "@/lib/utils";
 
-type Item = {
-  id: string;
-  question: string;
-  answer: string;
-};
+const Accordion = AccordionPrimitive.Root;
 
-export function Accordion({ items, className }: { items: Item[]; className?: string }) {
-  const [openId, setOpenId] = React.useState<string | null>(null);
+const AccordionItem = React.forwardRef<
+  React.ComponentRef<typeof AccordionPrimitive.Item>,
+  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Item>
+>(({ className, ...props }, ref) => (
+  <AccordionPrimitive.Item ref={ref} className={cn("border-b border-[var(--border)]", className)} {...props} />
+));
+AccordionItem.displayName = "AccordionItem";
 
-  return (
-    <div className={cn("divide-y divide-[var(--border)] border-y border-[var(--border)]", className)}>
-      {items.map((item) => {
-        const open = openId === item.id;
-        return (
-          <div key={item.id} className="group">
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={`faq-panel-${item.id}`}
-              id={`faq-button-${item.id}`}
-              onClick={() => setOpenId(open ? null : item.id)}
-              className="flex min-h-[4.25rem] w-full list-none items-center justify-between gap-5 rounded-lg py-5 text-left transition-colors hover:bg-[var(--surface-soft)]/60 focus-visible:outline-[var(--focus)]"
-            >
-              <span className="text-base font-semibold leading-6 text-[var(--ink)] md:text-lg">
-                {item.question}
-              </span>
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "flex size-9 shrink-0 items-center justify-center rounded-[10px] border text-xl leading-none transition-all duration-300",
-                  open
-                    ? "rotate-45 border-[var(--brand)] bg-[var(--brand)] text-white dark:text-[#062a17]"
-                    : "border-[var(--border)] text-[var(--brand)] group-hover:border-[var(--brand)]"
-                )}
-              >
-                +
-              </span>
-            </button>
-            <div
-              id={`faq-panel-${item.id}`}
-              role="region"
-              aria-labelledby={`faq-button-${item.id}`}
-              aria-hidden={!open}
-              className={cn(
-                "grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none",
-                open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-              )}
-            >
-              <div className="min-h-0 overflow-hidden">
-                <p className="max-w-[70ch] pb-6 pr-10 text-sm leading-6 text-[var(--body)] md:text-[15px] md:leading-7">
-                  {item.answer}
-                </p>
-              </div>
-            </div>
-          </div>
-        );
-      })}
+const AccordionTrigger = React.forwardRef<
+  React.ComponentRef<typeof AccordionPrimitive.Trigger>,
+  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Trigger>
+>(({ className, children, ...props }, ref) => (
+  <AccordionPrimitive.Header className="flex">
+    <AccordionPrimitive.Trigger
+      ref={ref}
+      className={cn(
+        "group flex flex-1 items-center justify-between gap-stack-loose rounded-[8px] py-inset-relaxed text-left text-base font-semibold leading-6 text-[var(--ink)] outline-none transition-colors hover:text-[var(--brand)] focus-visible:ring-2 focus-visible:ring-[var(--focus)] md:text-lg [&[data-state=open]>svg]:rotate-180",
+        className
+      )}
+      {...props}
+    >
+      {children}
+      <MdExpandMore
+        aria-hidden="true"
+        className="size-5 shrink-0 text-[var(--brand)] transition-transform duration-200"
+      />
+    </AccordionPrimitive.Trigger>
+  </AccordionPrimitive.Header>
+));
+AccordionTrigger.displayName = AccordionPrimitive.Trigger.displayName;
+
+const AccordionContent = React.forwardRef<
+  React.ComponentRef<typeof AccordionPrimitive.Content>,
+  React.ComponentPropsWithoutRef<typeof AccordionPrimitive.Content> & {
+    contentClassName?: string;
+  }
+>(({ className, contentClassName, children, ...props }, ref) => (
+  <AccordionPrimitive.Content
+    ref={ref}
+    className={cn("shadcn-accordion-content overflow-hidden text-sm", className)}
+    {...props}
+  >
+    <div
+      className={cn(
+        "pb-inset-relaxed pr-inset-xl text-sm leading-6 text-[var(--body)] md:text-[15px] md:leading-7",
+        contentClassName
+      )}
+    >
+      {children}
     </div>
-  );
-}
+  </AccordionPrimitive.Content>
+));
+AccordionContent.displayName = AccordionPrimitive.Content.displayName;
+
+export { Accordion, AccordionItem, AccordionTrigger, AccordionContent };
