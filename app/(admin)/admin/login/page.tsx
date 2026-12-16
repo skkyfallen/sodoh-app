@@ -2,16 +2,14 @@
 
 import { Suspense, useId, useState, type FormEvent } from "react";
 import Image from "next/image";
-import Alert from "@mui/material/Alert";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import NextLink from "@/components/mui/NextLink";
+import { Alert } from "@/components/ui/alert";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 function LoginForm() {
   const router = useRouter();
@@ -66,193 +64,131 @@ function LoginForm() {
   };
 
   return (
-    <Box
-      sx={{
-        minHeight: "100dvh",
-        bgcolor: (theme) => theme.palette.admin.page,
-        color: (theme) => theme.palette.admin.ink,
-      }}
-    >
-      <Box
-        component="header"
-        sx={{
-          borderBottom: (theme) => `1px solid ${theme.palette.admin.border}`,
-          bgcolor: (theme) => theme.palette.admin.surface,
-        }}
-      >
-        <Box
-          sx={{
-            mx: "auto",
-            maxWidth: 1152,
-            height: 72,
-            px: { xs: 2.5, sm: 4 },
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <Box
-            component={NextLink}
+    <div className="min-h-dvh bg-[var(--admin-page)] text-[var(--admin-ink)]">
+      <header className="border-b border-[var(--admin-border)] bg-[var(--admin-surface)]">
+        <div className="mx-auto flex h-20 max-w-[1152px] items-center justify-between gap-inset-relaxed px-gutter-sm sm:px-gutter-md">
+          <Link
             href="/"
             aria-label="Sodoh Nigeria home"
-            sx={{ textDecoration: "none", color: "inherit", borderRadius: 1 }}
+            className="rounded-[8px] text-inherit no-underline focus-visible:outline-offset-4"
           >
-            <Typography
-              component="span"
-              sx={{ display: "block", fontFamily: "var(--font-display), system-ui, sans-serif", fontWeight: 600, fontSize: 20, letterSpacing: "-0.04em", lineHeight: 1.2 }}
-            >
+            <span className="display-font block text-xl font-semibold leading-tight tracking-[-0.04em]">
               Sodoh
-            </Typography>
-            <Typography
-              component="span"
-              variant="caption"
-              sx={{ display: "block", fontWeight: 500, letterSpacing: "0.14em", textTransform: "uppercase", color: (theme) => theme.palette.admin.muted }}
-            >
+            </span>
+            <span className="block text-xs font-medium uppercase tracking-[0.14em] text-[var(--admin-muted)]">
               Nigeria Limited
-            </Typography>
-          </Box>
-          <Button
-            component={NextLink}
+            </span>
+          </Link>
+          <Link
             href="/"
-            variant="text"
-            sx={{ minHeight: 44, fontWeight: 600, textDecoration: "underline", textDecorationColor: (theme) => theme.palette.admin.border, textUnderlineOffset: 4 }}
+            className={cn(
+              buttonVariants({ variant: "ghost", size: "md" }),
+              "font-semibold underline decoration-[var(--admin-border)] underline-offset-4"
+            )}
           >
             View public site
-          </Button>
-        </Box>
-      </Box>
+          </Link>
+        </div>
+      </header>
 
-      <Box
-        component="main"
-        sx={{
-          mx: "auto",
-          maxWidth: 1152,
-          px: { xs: 2.5, sm: 4 },
-          py: { xs: 5, md: 8 },
-          minHeight: "calc(100dvh - 72px)",
-          display: "grid",
-          gap: 4,
-          alignContent: { xs: "start", lg: "center" },
-          alignItems: { lg: "center" },
-          gridTemplateColumns: { lg: "1fr 0.9fr" },
-        }}
-      >
-        <Paper
-          elevation={0}
-          sx={{
-            position: "relative",
-            overflow: "hidden",
-            borderRadius: 3,
-            border: (theme) => `1px solid ${theme.palette.admin.border}`,
-            bgcolor: "#0c2418",
-            color: "#fff",
-            minHeight: { xs: 260, sm: 320, lg: 480 },
-          }}
-        >
+      <main className="mx-auto grid min-h-[calc(100dvh-80px)] max-w-[1152px] content-start items-center gap-inset-xl px-gutter-sm py-section-sm sm:px-gutter-md md:py-section-md lg:grid-cols-[1fr_0.9fr]">
+        <section className="relative min-h-[260px] overflow-hidden rounded-[16px] border border-[var(--admin-border)] bg-[#0c2418] text-white sm:min-h-[320px] lg:min-h-[480px]">
           <Image
             src="/images/nigerian-growing-fields.jpg"
             alt="Growing fields in Nigeria"
             fill
             priority
             sizes="(max-width: 1024px) 100vw, 50vw"
-            style={{ objectFit: "cover" }}
+            className="object-cover"
           />
-          <Box
+          <div
             aria-hidden="true"
-            sx={{
-              position: "absolute",
-              inset: 0,
-              background: "linear-gradient(to top, rgba(7,26,16,0.85), rgba(7,26,16,0.25), transparent)",
-            }}
+            className="absolute inset-0 bg-[linear-gradient(to_top,rgba(7,26,16,0.85),rgba(7,26,16,0.25),transparent)]"
           />
-          <Box sx={{ position: "absolute", insetInline: 0, bottom: 0, p: { xs: 3, sm: 4 } }}>
-            <Typography variant="overline" sx={{ fontWeight: 600, letterSpacing: "0.12em", color: "#7be2a6" }}>
+          <div className="absolute inset-x-0 bottom-0 p-inset-loose sm:p-inset-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#7be2a6]">
               Admin workspace
-            </Typography>
-            <Typography
-              component="p"
-              variant="h4"
-              sx={{ mt: 1, maxWidth: "22ch", fontWeight: 600, letterSpacing: "-0.03em", lineHeight: 1.15, color: "#fff" }}
-            >
+            </p>
+            <p className="display-font mt-inset-tight max-w-[22ch] text-2xl font-semibold leading-[1.15] tracking-[-0.03em] text-white">
               Keep the catalogue and enquiries current.
-            </Typography>
-          </Box>
-        </Paper>
+            </p>
+          </div>
+        </section>
 
-        <Paper
-          elevation={0}
-          component="section"
+        <section
           aria-labelledby="login-heading"
-          sx={{
-            width: "100%",
-            borderRadius: 3,
-            border: (theme) => `1px solid ${theme.palette.admin.border}`,
-            p: { xs: 2.5, sm: 4 },
-            boxShadow: "0 16px 44px rgba(10,42,26,0.08)",
-          }}
+          className="w-full rounded-[16px] border border-[var(--admin-border)] bg-[var(--admin-surface)] p-inset-loose shadow-[0_16px_44px_rgba(10,42,26,0.08)] sm:p-inset-xl"
         >
-          <Typography component="h1" id="login-heading" variant="h4" sx={{ fontWeight: 600, letterSpacing: "-0.035em" }}>
+          <h1
+            id="login-heading"
+            className="display-font text-3xl font-semibold tracking-[-0.035em] text-[var(--admin-ink)]"
+          >
             Sign in to your workspace
-          </Typography>
-          <Typography variant="body2" color="text.secondary" sx={{ mt: 1, lineHeight: 1.7 }}>
+          </h1>
+          <p className="mt-stack text-sm leading-7 text-[var(--admin-muted)]">
             Manage the Sodoh Nigeria site content, product listings, and enquiries. Use your staff account to continue.
-          </Typography>
+          </p>
 
           {error && (
-            <Alert severity="error" id={errorId} sx={{ mt: 3 }}>
+            <Alert variant="error" id={errorId} role="alert" className="mt-inset-loose">
               {error}
             </Alert>
           )}
 
-          <Box component="form" onSubmit={handleLogin} sx={{ mt: 3 }}>
-            <Stack spacing={2.5}>
-              <TextField
+          <form onSubmit={handleLogin} className="mt-inset-xl grid gap-inset-loose">
+            <div className="grid gap-stack">
+              <Label htmlFor="admin-email">Email address</Label>
+              <Input
                 id="admin-email"
                 name="email"
-                label="Email address"
                 type="email"
                 required
                 autoComplete="username"
                 autoCapitalize="none"
                 spellCheck={false}
                 value={email}
-                onChange={(event) => { setEmail(event.target.value); setError(null); }}
-                error={Boolean(error)}
-                slotProps={{ htmlInput: { "aria-describedby": error ? errorId : undefined } }}
+                onChange={(event) => {
+                  setEmail(event.target.value);
+                  setError(null);
+                }}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? errorId : undefined}
                 placeholder="staff@sodoh.com"
-                fullWidth
               />
+            </div>
 
-              <TextField
+            <div className="grid gap-stack">
+              <Label htmlFor="admin-password">Password</Label>
+              <Input
                 id="admin-password"
                 name="password"
-                label="Password"
                 type="password"
                 required
                 autoComplete="current-password"
                 value={password}
-                onChange={(event) => { setPassword(event.target.value); setError(null); }}
-                error={Boolean(error)}
-                slotProps={{ htmlInput: { "aria-describedby": error ? errorId : undefined } }}
+                onChange={(event) => {
+                  setPassword(event.target.value);
+                  setError(null);
+                }}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? errorId : undefined}
                 placeholder="••••••••"
-                fullWidth
               />
+            </div>
 
-              <Button
-                type="submit"
-                variant="contained"
-                disabled={loading}
-                aria-busy={loading}
-                fullWidth
-                sx={{ minHeight: 48, borderRadius: 2 }}
-              >
-                {loading ? "Signing in…" : "Sign in →"}
-              </Button>
-            </Stack>
-          </Box>
-        </Paper>
-      </Box>
-    </Box>
+            <Button
+              type="submit"
+              size="lg"
+              disabled={loading}
+              aria-busy={loading}
+              className="w-full"
+            >
+              {loading ? "Signing in…" : "Sign in →"}
+            </Button>
+          </form>
+        </section>
+      </main>
+    </div>
   );
 }
 
@@ -260,7 +196,16 @@ export default function AdminLoginPage() {
   return (
     <>
       <meta name="robots" content="noindex, nofollow" />
-      <Suspense fallback={<Box role="status" sx={{ display: "grid", minHeight: "100dvh", placeItems: "center", px: 2.5, color: (theme) => theme.palette.admin.muted }}>Loading sign-in form…</Box>}>
+      <Suspense
+        fallback={
+          <div
+            role="status"
+            className="grid min-h-dvh place-items-center bg-[var(--admin-page)] px-gutter-sm text-[var(--admin-muted)]"
+          >
+            Loading sign-in form…
+          </div>
+        }
+      >
         <LoginForm />
       </Suspense>
     </>

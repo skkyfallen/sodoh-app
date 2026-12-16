@@ -28,6 +28,18 @@ Keep the existing Outfit display face and DM Sans body face. Outfit carries the 
 - Use open editorial layouts and simple dividers instead of repeated icon cards, numbered rows, or eyebrow labels.
 - Admin follows Operate mode: predictable navigation, readable tables, compact forms, consistent 12px controls, and clear state feedback.
 
+## Spacing
+
+Use the 4px-based spacing tokens defined in `app/globals.css` instead of one-off values. Tokens encode Gestalt proximity and nesting:
+
+- `inline-*` (4/8/12/16px): icon-to-label, adjacent controls, and nav rows.
+- `stack-*` (4/8/12/16/24/32/48px): title-to-meta, label-to-helper, field stacks, and grouped blocks.
+- `inset-*` (8/12/16/24/32px): container padding; nested surfaces always step down to a smaller inset than their parent.
+- `gutter-*` (20/32/48/64px): responsive page-edge rhythm.
+- `section-*` (64/80/112/128px): separation between major page regions.
+
+Keep related elements close, separate distinct groups, and avoid mixing raw spacing utilities with the token scale.
+
 ## Motion and Access
 
 The only authored entrance is the hero photograph: a short, eased reveal that resolves from slight blur and crop to a clear image. Other sections render in place. Disable the reveal for reduced-motion preferences. Preserve keyboard focus, labels, status announcements, and WCAG AA contrast.

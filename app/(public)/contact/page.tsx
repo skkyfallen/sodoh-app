@@ -66,11 +66,11 @@ export default async function ContactPage() {
 
   return (
     <div className="page-enter">
-      <section className="field-paper px-5 pb-20 pt-16 sm:px-8 md:px-12 md:pb-24 md:pt-20 lg:px-16">
+      <section className="field-paper px-gutter-sm pb-section-md pt-section-sm sm:px-gutter-md md:px-gutter-lg md:pb-section-md md:pt-section-md lg:px-gutter-xl">
         <div className="hero-copy mx-auto max-w-[1440px]">
           <div>
             <h1 className="display-font max-w-[18ch] text-[clamp(3.2rem,8.5vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[var(--ink)] [text-wrap:balance]">{hero.title}</h1>
-            <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+            <div className="mt-inset-xl flex flex-col gap-inset-xl lg:flex-row lg:items-end lg:justify-between">
               {hero.subtitle && <p className="measure text-base leading-7 text-[var(--body)] md:text-lg md:leading-8">{hero.subtitle}</p>}
               <span className="inline-flex shrink-0">
                 <SodohCtaButton href="#contact-form" variant="primary">
@@ -82,76 +82,76 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <section className="bg-[var(--page)] px-5 py-16 sm:px-8 md:px-12 md:py-24 lg:px-16">
-        <div className="mx-auto grid max-w-[1320px] gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <section className="bg-[var(--page)] px-gutter-sm py-section-sm sm:px-gutter-md md:px-gutter-lg md:py-section-md lg:px-gutter-xl">
+        <div className="mx-auto grid max-w-[1320px] gap-stack-3xl lg:grid-cols-[1.05fr_0.95fr] lg:gap-section-sm">
           <AnimateIn variant="fade-right">
             <Card className="shadow-[var(--shadow-card)]">
-              <CardContent className="p-5 sm:p-8 md:p-10">
-                <div id="contact-form" className="scroll-mt-28">
+              <CardContent className="p-inset-loose sm:p-inset-xl">
+                <div id="contact-form" className="scroll-mt-section-lg">
                   <ContactForm />
                 </div>
               </CardContent>
             </Card>
           </AnimateIn>
 
-          <AnimateIn variant="fade-left" delay={0.12} className="flex flex-col gap-6">
+          <AnimateIn variant="fade-left" delay={0.12} className="flex flex-col gap-inset-loose">
             <div>
               <h2 className="display-font text-3xl font-semibold tracking-[-0.04em] text-[var(--ink)] md:text-4xl">Contact information</h2>
-              <div className="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
+              <div className="mt-inset-relaxed divide-y divide-[var(--border)] border-y border-[var(--border)]">
                 {contactDetails.length ? contactDetails.map((item) => {
                   const Icon = iconComponents[item.icon as keyof typeof iconComponents] ?? MdMail;
                   return (
-                    <div key={item.label} className="flex items-start gap-4 py-4">
-                      <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-soft)]">
+                    <div key={item.label} className="flex items-start gap-inset-loose py-inset-relaxed">
+                      <span className="mt-inline-tight flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-soft)]">
                         <Icon aria-hidden="true" className="text-lg text-[var(--brand)]" />
                       </span>
                       <div>
                         <p className="text-sm font-semibold text-[var(--ink)]">{item.label}</p>
                         {item.label.toLowerCase().includes("email") && item.value.includes("@") ? (
-                          <a href={safeHref(`mailto:${item.value.trim()}`, "mailto:info@sodohnigerialtd.com")} className="mt-1 inline-block text-sm leading-6 text-[var(--body)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--brand)]">{item.value}</a>
+                          <a href={safeHref(`mailto:${item.value.trim()}`, "mailto:info@sodohnigerialtd.com")} className="mt-stack-tight inline-block text-sm leading-6 text-[var(--body)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--brand)]">{item.value}</a>
                         ) : item.label.toLowerCase().includes("phone") ? (
-                          <a href={safeHref(`tel:${item.value.replace(/[^+\d]/g, "")}`, "/contact")} className="mt-1 inline-block whitespace-pre-line text-sm leading-6 text-[var(--body)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--brand)]">{item.value}</a>
+                          <a href={safeHref(`tel:${item.value.replace(/[^+\d]/g, "")}`, "/contact")} className="mt-stack-tight inline-block whitespace-pre-line text-sm leading-6 text-[var(--body)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--brand)]">{item.value}</a>
                         ) : (
-                          <p className="mt-1 whitespace-pre-line text-sm leading-6 text-[var(--body)]">{item.value}</p>
+                          <p className="mt-stack-tight whitespace-pre-line text-sm leading-6 text-[var(--body)]">{item.value}</p>
                         )}
                       </div>
                     </div>
                   );
                 }) : (
                   <>
-                    <div className="flex items-start gap-4 py-4">
-                      <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-soft)]">
+                    <div className="flex items-start gap-inset-loose py-inset-relaxed">
+                      <span className="mt-inline-tight flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-soft)]">
                         <MdLocationOn aria-hidden="true" className="text-lg text-[var(--brand)]" />
                       </span>
-                      <div><p className="text-sm font-semibold text-[var(--ink)]">Location</p><p className="mt-1 text-sm leading-6 text-[var(--body)]">Abuja, Federal Capital Territory, Nigeria</p></div>
+                      <div><p className="text-sm font-semibold text-[var(--ink)]">Location</p><p className="mt-stack-tight text-sm leading-6 text-[var(--body)]">Abuja, Federal Capital Territory, Nigeria</p></div>
                     </div>
-                    <div className="flex items-start gap-4 py-4">
-                      <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-soft)]">
+                    <div className="flex items-start gap-inset-loose py-inset-relaxed">
+                      <span className="mt-inline-tight flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-soft)]">
                         <MdMail aria-hidden="true" className="text-lg text-[var(--brand)]" />
                       </span>
-                      <div><p className="text-sm font-semibold text-[var(--ink)]">Email</p><a href={`mailto:${email}`} className="mt-1 text-sm leading-6 text-[var(--body)] underline decoration-[var(--border-strong)] underline-offset-4">{email}</a></div>
+                      <div><p className="text-sm font-semibold text-[var(--ink)]">Email</p><a href={`mailto:${email}`} className="mt-stack-tight text-sm leading-6 text-[var(--body)] underline decoration-[var(--border-strong)] underline-offset-4">{email}</a></div>
                     </div>
                   </>
                 )}
                 {!hasPublicPhone && (
-                  <div className="flex items-start gap-4 py-4">
-                    <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-soft)]">
+                  <div className="flex items-start gap-inset-loose py-inset-relaxed">
+                    <span className="mt-inline-tight flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-soft)]">
                       <MdCall aria-hidden="true" className="text-lg text-[var(--brand)]" />
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-[var(--ink)]">Phone</p>
-                      <a href={`tel:${phoneTel}`} className="mt-1 inline-block text-sm leading-6 text-[var(--body)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--brand)]">{phone}</a>
+                      <a href={`tel:${phoneTel}`} className="mt-stack-tight inline-block text-sm leading-6 text-[var(--body)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--brand)]">{phone}</a>
                     </div>
                   </div>
                 )}
                 {!hasPublicEmail && contactDetails.length > 0 && (
-                  <div className="flex items-start gap-4 py-4">
-                    <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-soft)]">
+                  <div className="flex items-start gap-inset-loose py-inset-relaxed">
+                    <span className="mt-inline-tight flex size-10 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-soft)]">
                       <MdMail aria-hidden="true" className="text-lg text-[var(--brand)]" />
                     </span>
                     <div>
                       <p className="text-sm font-semibold text-[var(--ink)]">Email</p>
-                      <a href={`mailto:${email}`} className="mt-1 inline-block text-sm leading-6 text-[var(--body)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--brand)]">{email}</a>
+                      <a href={`mailto:${email}`} className="mt-stack-tight inline-block text-sm leading-6 text-[var(--body)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--brand)]">{email}</a>
                     </div>
                   </div>
                 )}
@@ -166,10 +166,10 @@ export default async function ContactPage() {
               aria-label={`Map showing ${mapQuery}`}
               className="media-zoom relative block min-h-[250px] overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--surface-muted)] shadow-[var(--shadow-card)] sm:min-h-[320px]"
             >
-              <p className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] rounded-full bg-white/95 px-3.5 py-2 text-xs font-semibold text-[#10291c] shadow-[0_3px_12px_rgba(10,42,26,0.15)]">
+              <p className="absolute left-inset-relaxed top-inset-relaxed max-w-[calc(100%-32px)] rounded-full bg-white/95 px-inset-relaxed py-inset-tight text-xs font-semibold text-[#10291c] shadow-[0_3px_12px_rgba(10,42,26,0.15)]">
                 Map location: {mapQuery}
               </p>
-              <span className="pressable absolute bottom-3 left-3 inline-flex min-h-11 items-center rounded-full bg-white px-4 text-sm font-semibold text-[#10291c] shadow-[0_4px_16px_rgba(10,42,26,0.2)] hover:text-[#016936]">
+              <span className="pressable absolute bottom-inset-relaxed left-inset-relaxed inline-flex min-h-11 items-center rounded-full bg-white px-inset-relaxed text-sm font-semibold text-[#10291c] shadow-[0_4px_16px_rgba(10,42,26,0.2)] hover:text-[#016936]">
                 Open in Google Maps
               </span>
             </a>

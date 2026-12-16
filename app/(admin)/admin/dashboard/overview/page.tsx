@@ -1,13 +1,4 @@
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import List from "@mui/material/List";
-import ListItemButton from "@mui/material/ListItemButton";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import ListItemText from "@mui/material/ListItemText";
-import Paper from "@mui/material/Paper";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import NextLink from "@/components/mui/NextLink";
+import Link from "next/link";
 import {
   getAdminFAQs,
   getAdminPillars,
@@ -17,6 +8,7 @@ import {
   getContactSubmissionCounts,
 } from "@/lib/data-admin";
 import { MdShoppingBag, MdBarChart, MdViewColumn, MdQuestionAnswer, MdStar } from "react-icons/md";
+import { cn } from "@/lib/utils";
 
 export default async function OverviewPage() {
   const [counts, products, stats, pillars, faqs, testimonials] = await Promise.all([
@@ -32,144 +24,97 @@ export default async function OverviewPage() {
   ];
 
   return (
-    <Box>
-      <Box component="header" sx={{ mb: 4 }}>
-        <Typography
-          component="h1"
-          variant="h4"
-          sx={{ fontWeight: 600, letterSpacing: "-0.04em", lineHeight: 1.08, mb: 1 }}
-        >
+    <div>
+      <header className="mb-inset-loose">
+        <h1 className="display-font text-3xl font-semibold leading-[1.08] tracking-[-0.04em] text-[var(--admin-ink)]">
           Your workspace at a glance
-        </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ maxWidth: "64ch" }}>
+        </h1>
+        <p className="mt-stack max-w-[64ch] text-sm leading-6 text-[var(--admin-muted)]">
           Review new messages and keep the public site content current.
-        </Typography>
-      </Box>
+        </p>
+      </header>
 
-      <Paper
-        elevation={0}
-        component="section"
+      <section
         aria-labelledby="inbox-heading"
-        sx={{
-          overflow: "hidden",
-          borderRadius: 3,
-          bgcolor: "#102b20",
-          color: "#fff",
-        }}
+        className="overflow-hidden rounded-[16px] bg-[#102b20] text-white shadow-[var(--shadow-card)]"
       >
-        <Stack direction={{ xs: "column", md: "row" }}>
-          <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start", justifyContent: "space-between", gap: 3.5, p: { xs: 3, sm: 4, md: 5 }, flex: { md: "0 0 42%" } }}>
-            <Box>
-              <Typography component="h2" id="inbox-heading" variant="h5" sx={{ fontWeight: 600, letterSpacing: "-0.03em", color: "#fff" }}>
+        <div className="flex flex-col md:flex-row">
+          <div className="flex flex-col items-start justify-between gap-inset-loose p-inset-loose sm:p-inset-xl md:basis-[42%]">
+            <div>
+              <h2
+                id="inbox-heading"
+                className="display-font text-xl font-semibold tracking-[-0.03em] text-white"
+              >
                 Messages to review
-              </Typography>
-              <Typography variant="h1" sx={{ mt: 2, fontSize: "3.75rem", fontWeight: 600, letterSpacing: "-0.05em", color: "#fff" }}>
+              </h2>
+              <p className="display-font mt-inset-relaxed text-6xl font-semibold leading-none tracking-[-0.05em] text-white">
                 {counts.new}
-              </Typography>
-              <Typography variant="body2" sx={{ mt: 0.5, color: "rgba(255,255,255,0.85)" }}>
+              </p>
+              <p className="mt-inline-tight text-sm text-white/85">
                 new message{counts.new === 1 ? "" : "s"}
-              </Typography>
-            </Box>
-            <Button
-              component={NextLink}
+              </p>
+            </div>
+            <Link
               href="/admin/dashboard/messages"
-              variant="contained"
-              sx={{
-                minHeight: 44,
-                borderRadius: 999,
-                bgcolor: "#d7f6e7",
-                color: "#064e3b",
-                fontWeight: 600,
-                "&:hover": { bgcolor: "#fff" },
-                "&:focus-visible": { outline: "2px solid #fff", outlineOffset: 2 },
-              }}
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#d7f6e7] px-inset-relaxed text-sm font-semibold text-[#064e3b] transition-colors hover:bg-white"
             >
               Open messages
-            </Button>
-          </Box>
-          <Box
-            component="dl"
-            sx={{
-              m: 0,
-              flex: 1,
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              borderTop: { xs: "1px solid rgba(255,255,255,0.2)", md: "none" },
-              borderLeft: { md: "1px solid rgba(255,255,255,0.2)" },
-            }}
-          >
+            </Link>
+          </div>
+
+          <dl className="m-0 grid flex-1 grid-cols-3 border-t border-white/20 md:border-l md:border-t-0">
             {[
               { label: "Read", value: counts.read },
               { label: "Archived", value: counts.archived },
               { label: "Content items", value: sections.reduce((sum, item) => sum + item.value, 0) },
             ].map((item, index) => (
-              <Box
+              <div
                 key={item.label}
-                sx={{
-                  p: { xs: 2, sm: 3.5 },
-                  borderRight: index < 2 ? "1px solid rgba(255,255,255,0.2)" : "none",
-                }}
+                className={cn(
+                  "p-inset-relaxed sm:p-inset-xl",
+                  index < 2 && "border-r border-white/20"
+                )}
               >
-                <Typography component="dt" variant="body2" sx={{ mt: 1, color: "rgba(255,255,255,0.8)" }}>
-                  {item.label}
-                </Typography>
-                <Typography component="dd" variant="h5" sx={{ m: 0, mt: 0.5, fontWeight: 600, color: "#fff" }}>
+                <dt className="text-sm text-white/80">{item.label}</dt>
+                <dd className="display-font mt-inline-tight text-xl font-semibold text-white">
                   {item.value}
-                </Typography>
-              </Box>
+                </dd>
+              </div>
             ))}
-          </Box>
-        </Stack>
-      </Paper>
+          </dl>
+        </div>
+      </section>
 
-      <Box component="section" aria-labelledby="content-heading" sx={{ mt: 5 }}>
-        <Stack
-          direction="row"
-          spacing={2}
-          sx={{
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            borderBottom: "1px solid var(--admin-border)",
-            pb: 2,
-            mb: 0,
-          }}
-        >
-          <Typography component="h2" id="content-heading" variant="h5" sx={{ fontWeight: 600, letterSpacing: "-0.03em" }}>
-            Published content
-          </Typography>
-          <Button
-            component={NextLink}
-            href="/admin/dashboard/content"
-            variant="text"
-            sx={{ minHeight: 44, color: "primary.main", fontWeight: 600, textDecoration: "underline", textDecorationColor: "var(--admin-border)", textUnderlineOffset: 4 }}
+      <section aria-labelledby="content-heading" className="mt-inset-xl">
+        <div className="flex flex-wrap items-center justify-between gap-inset-relaxed border-b border-[var(--admin-border)] pb-inset">
+          <h2
+            id="content-heading"
+            className="display-font text-xl font-semibold tracking-[-0.03em] text-[var(--admin-ink)]"
           >
-            Edit page text
-          </Button>
-        </Stack>
-        <List disablePadding sx={{ borderBottom: "1px solid var(--admin-border)" }}>
+            Published content
+          </h2>
+          <Link
+            href="/admin/dashboard/content"
+            className="link-arrow inline-flex min-h-11 items-center text-sm font-semibold text-[var(--brand)] underline decoration-[var(--admin-border)] underline-offset-4 hover:text-[var(--brand-hover)]"
+          >
+            Edit page text <span aria-hidden="true" className="arrow">→</span>
+          </Link>
+        </div>
+        <ul className="divide-y divide-[var(--admin-border)] border-b border-[var(--admin-border)]">
           {sections.map(({ label, value, Icon, href }) => (
-            <ListItemButton
-              key={label}
-              component={NextLink}
-              href={href}
-              divider
-              sx={{ minHeight: 56, gap: 1.5, px: { xs: 1, sm: 1.5 } }}
-            >
-              <ListItemIcon sx={{ minWidth: 0, color: "primary.main" }}>
-                <Icon aria-hidden="true" size="1.25rem" />
-              </ListItemIcon>
-              <ListItemText
-                primary={label}
-                slotProps={{ primary: { variant: "subtitle2", sx: { fontWeight: 600 } } }}
-              />
-              <Typography variant="subtitle2" color="text.secondary" sx={{ fontVariantNumeric: "tabular-nums", fontWeight: 600 }}>
-                {value}
-              </Typography>
-            </ListItemButton>
+            <li key={label}>
+              <Link
+                href={href}
+                className="flex min-h-14 items-center gap-inset-relaxed px-inset py-inset text-sm transition-colors hover:bg-[var(--admin-surface)]"
+              >
+                <Icon aria-hidden="true" className="size-5 shrink-0 text-[var(--brand)]" />
+                <span className="flex-1 font-semibold text-[var(--admin-ink)]">{label}</span>
+                <span className="font-semibold tabular-nums text-[var(--admin-muted)]">{value}</span>
+              </Link>
+            </li>
           ))}
-        </List>
-      </Box>
-    </Box>
+        </ul>
+      </section>
+    </div>
   );
 }

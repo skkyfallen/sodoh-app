@@ -101,7 +101,7 @@ export default async function AboutPage() {
 
   return (
     <div className="page-enter">
-      <section className="relative overflow-hidden bg-[#071a10] px-5 pb-20 pt-16 sm:px-8 md:px-12 md:pb-28 md:pt-20 lg:px-16">
+      <section className="relative overflow-hidden bg-[#071a10] px-gutter-sm pb-section-md pt-section-sm sm:px-gutter-md md:px-gutter-lg md:pb-section-lg md:pt-section-md lg:px-gutter-xl">
         <div aria-hidden="true" className="hero-bg absolute inset-0">
           <Image src="/images/produce-fields.jpg" alt="Fresh produce arranged for market" fill priority sizes="100vw" className="object-cover object-center" />
         </div>
@@ -109,39 +109,39 @@ export default async function AboutPage() {
         <div className="relative mx-auto max-w-[1440px]">
           <div className="hero-copy">
             <h1 className="display-font max-w-[18ch] text-[clamp(3.2rem,8.5vw,7.5rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-white [text-wrap:balance]">{hero.title}</h1>
-            <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+            <div className="mt-inset-xl flex flex-col gap-inset-xl lg:flex-row lg:items-end lg:justify-between">
               {hero.subtitle && <p className="measure text-base leading-7 text-white/90 md:text-lg md:leading-8">{hero.subtitle}</p>}
-              <div className="flex shrink-0 flex-wrap gap-3">
-                {hero.cta_primary_text && hero.cta_primary_href && <SodohCtaButton href={safeHref(hero.cta_primary_href, "/products")} variant="primary">{hero.cta_primary_text} <span aria-hidden="true" className="ml-2">→</span></SodohCtaButton>}
+              <div className="flex shrink-0 flex-wrap gap-inset-relaxed">
+                {hero.cta_primary_text && hero.cta_primary_href && <SodohCtaButton href={safeHref(hero.cta_primary_href, "/products")} variant="primary">{hero.cta_primary_text} <span aria-hidden="true" className="ml-inline">→</span></SodohCtaButton>}
                 {hero.cta_secondary_text && hero.cta_secondary_href && <SodohCtaButton href={safeHref(hero.cta_secondary_href, "/contact")} variant="outlineLight">{hero.cta_secondary_text}</SodohCtaButton>}
               </div>
             </div>
           </div>
-          <figcaption className="mt-10 inline-flex max-w-xs rounded-full bg-[#071a10]/70 px-4 py-2 text-[13px] font-medium leading-5 text-white backdrop-blur-sm">Representative agricultural photography</figcaption>
+          <figcaption className="mt-inset-xl inline-flex max-w-xs rounded-full bg-[#071a10]/70 px-inset-relaxed py-inset-tight text-[13px] font-medium leading-5 text-white backdrop-blur-sm">Representative agricultural photography</figcaption>
         </div>
       </section>
 
-      <section className="bg-[var(--surface)] px-5 py-20 sm:px-8 md:px-12 md:py-28 lg:px-16">
-        <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20">
+      <section className="bg-[var(--surface)] px-gutter-sm py-section-md sm:px-gutter-md md:px-gutter-lg md:py-section-lg lg:px-gutter-xl">
+        <div className="mx-auto grid max-w-[1320px] gap-inset-xl lg:grid-cols-[0.65fr_1.35fr] lg:gap-section-md">
           <AnimateIn>
             <h2 className="display-font max-w-[12ch] text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-[var(--ink)] md:text-5xl [text-wrap:balance]">{operationsHeading}</h2>
           </AnimateIn>
-          <div className="max-w-[70ch] space-y-5">
+          <div className="grid max-w-[70ch] gap-stack-xl">
             {paragraphs.map((paragraph, index) => <p key={index} className="text-base leading-7 text-[var(--body)] md:text-lg md:leading-8">{paragraph}</p>)}
           </div>
         </div>
       </section>
 
       {milestones.length > 0 && (
-        <section className="bg-[var(--surface)] px-5 py-20 sm:px-8 md:px-12 md:py-28 lg:px-16">
+        <section className="bg-[var(--surface)] px-gutter-sm py-section-md sm:px-gutter-md md:px-gutter-lg md:py-section-lg lg:px-gutter-xl">
           <div className="mx-auto max-w-[1320px]">
             <AnimateIn>
-              <h2 className="display-font mb-8 max-w-[14ch] text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-[var(--ink)] md:text-5xl [text-wrap:balance]">{typeof timelineContent.heading === "string" ? timelineContent.heading : "Our journey"}</h2>
+              <h2 className="display-font mb-inset-xl max-w-[14ch] text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-[var(--ink)] md:text-5xl [text-wrap:balance]">{typeof timelineContent.heading === "string" ? timelineContent.heading : "Our journey"}</h2>
             </AnimateIn>
             <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
               {milestones.map((milestone, index) => (
                 <AnimateIn key={`${milestone.year}-${milestone.title}`} delay={Math.min(index * 0.06, 0.3)}>
-                  <article className="grid gap-2 py-5 sm:grid-cols-[7rem_0.7fr_1.3fr] sm:gap-8 sm:py-6">
+                  <article className="grid gap-stack py-inset-relaxed sm:grid-cols-[7rem_0.7fr_1.3fr] sm:gap-inset-xl sm:py-inset-loose">
                     <p className="display-font text-2xl font-semibold tracking-[-0.03em] text-[var(--brand)]">{milestone.year}</p>
                     <h3 className="text-base font-semibold text-[var(--ink)]">{milestone.title}</h3>
                     <p className="max-w-[64ch] text-sm leading-6 text-[var(--body)]">{milestone.description}</p>
@@ -153,17 +153,17 @@ export default async function AboutPage() {
         </section>
       )}
 
-      <section className="bg-[var(--surface)] px-5 py-20 sm:px-8 md:px-12 md:py-28 lg:px-16">
-        <div className="mx-auto grid max-w-[1320px] gap-9 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20">
+      <section className="bg-[var(--surface)] px-gutter-sm py-section-md sm:px-gutter-md md:px-gutter-lg md:py-section-lg lg:px-gutter-xl">
+        <div className="mx-auto grid max-w-[1320px] gap-inset-xl lg:grid-cols-[0.65fr_1.35fr] lg:gap-section-md">
           <AnimateIn>
             <h2 className="display-font max-w-[11ch] text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-[var(--ink)] md:text-5xl [text-wrap:balance]">{valuesHeading}</h2>
           </AnimateIn>
-          <div className="grid gap-x-10 sm:grid-cols-2">
+          <div className="grid gap-x-inset-xl sm:grid-cols-2">
             {valueItems.map((item, index) => (
               <AnimateIn key={item.title} delay={index * 0.07}>
-                <article className="border-t border-[var(--border-strong)]/60 py-5 sm:py-6">
+                <article className="border-t border-[var(--border-strong)]/60 py-inset-relaxed sm:py-inset-loose">
                   <h3 className="display-font text-xl font-semibold tracking-[-0.025em] text-[var(--ink)]">{item.title}</h3>
-                  <p className="mt-2 max-w-[42ch] text-sm leading-6 text-[var(--body)]">{item.description}</p>
+                  <p className="mt-stack max-w-[42ch] text-sm leading-6 text-[var(--body)]">{item.description}</p>
                 </article>
               </AnimateIn>
             ))}
@@ -172,15 +172,15 @@ export default async function AboutPage() {
       </section>
 
       {people.length > 0 && (
-        <section className="bg-[var(--surface)] px-5 py-20 sm:px-8 md:px-12 md:py-28 lg:px-16">
-          <div className="mx-auto grid max-w-[1320px] gap-8 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20">
+        <section className="bg-[var(--surface)] px-gutter-sm py-section-md sm:px-gutter-md md:px-gutter-lg md:py-section-lg lg:px-gutter-xl">
+          <div className="mx-auto grid max-w-[1320px] gap-inset-xl lg:grid-cols-[0.65fr_1.35fr] lg:gap-section-md">
             <h2 className="display-font max-w-[11ch] text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-[var(--ink)] md:text-5xl [text-wrap:balance]">{typeof peopleContent.heading === "string" ? peopleContent.heading : "Our team"}</h2>
             <div className="divide-y divide-[var(--border)] border-y border-[var(--border)]">
               {people.map((person) => (
-                <article key={person.name} className="grid gap-2 py-5 sm:grid-cols-[0.7fr_1.3fr] sm:gap-8 sm:py-6">
+                <article key={person.name} className="grid gap-stack py-inset-relaxed sm:grid-cols-[0.7fr_1.3fr] sm:gap-inset-xl sm:py-inset-loose">
                   <div>
                     <h3 className="text-base font-semibold text-[var(--ink)]">{person.name}</h3>
-                    <p className="mt-1 text-sm leading-5 text-[var(--muted)]">{person.role}</p>
+                    <p className="mt-stack-tight text-sm leading-5 text-[var(--muted)]">{person.role}</p>
                   </div>
                   <p className="max-w-[64ch] text-sm leading-6 text-[var(--body)]">{person.bio}</p>
                 </article>

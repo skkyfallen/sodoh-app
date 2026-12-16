@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import AppBar from "@mui/material/AppBar";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Toolbar from "@mui/material/Toolbar";
-import Typography from "@mui/material/Typography";
+import Link from "next/link";
 import AdminSidebar from "@/components/admin/AdminSidebar";
-import NextLink from "@/components/mui/NextLink";
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard — Sodoh Nigeria",
@@ -18,67 +18,29 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <Box
-      sx={{
-        display: "flex",
-        flexDirection: { xs: "column", md: "row" },
-        minHeight: "100dvh",
-        bgcolor: "var(--admin-page)",
-        color: "var(--admin-ink)",
-      }}
-    >
+    <SidebarProvider className="admin-shell">
       <AdminSidebar />
-      <Box
-        component="main"
-        sx={{
-          minWidth: 0,
-          flex: 1,
-          px: { xs: 2.5, sm: 4, md: 5 },
-          pb: { xs: 5, md: 7 },
-          pt: { xs: 2.5, md: 3.5 },
-        }}
-      >
-        <Box sx={{ mx: "auto", maxWidth: 1440 }}>
-          <AppBar
-            position="static"
-            elevation={0}
-            sx={{
-              bgcolor: "transparent",
-              color: "var(--admin-ink)",
-              borderBottom: "1px solid var(--admin-border)",
-              mb: 4,
-            }}
+      <SidebarInset>
+        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between gap-inset-loose border-b border-[var(--admin-border)] bg-[var(--admin-surface)]/95 px-inset-relaxed backdrop-blur-md sm:px-inset-loose">
+          <div className="flex min-w-0 items-center gap-inset">
+            <SidebarTrigger className="-ml-inset-tight" />
+            <p className="flex items-center gap-inset truncate text-sm font-medium text-[var(--admin-muted)]">
+              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-[var(--brand)]" />
+              Content and enquiries
+            </p>
+          </div>
+          <Link
+            href="/"
+            className="inline-flex min-h-11 shrink-0 items-center gap-inline rounded-[8px] px-inset text-sm font-semibold text-[var(--admin-ink)] underline decoration-[var(--admin-border)] underline-offset-4 transition-colors hover:text-[var(--brand)]"
           >
-            <Toolbar disableGutters sx={{ minHeight: 44, gap: 2, py: 1.5 }}>
-              <Box
-                aria-hidden="true"
-                sx={{ width: 8, height: 8, borderRadius: "50%", bgcolor: "primary.main", flexShrink: 0 }}
-              />
-              <Typography variant="body2" sx={{ fontWeight: 500, color: "var(--admin-muted)" }}>
-                Content and enquiries
-              </Typography>
-              <Box sx={{ flexGrow: 1 }} />
-              <Button
-                component={NextLink}
-                href="/"
-                variant="text"
-                sx={{
-                  minHeight: 44,
-                  color: "var(--admin-ink)",
-                  textDecoration: "underline",
-                  textDecorationColor: "var(--admin-border)",
-                  textUnderlineOffset: 4,
-                  fontWeight: 600,
-                  "&:hover": { color: "primary.main", textDecoration: "underline" },
-                }}
-              >
-                View public site&nbsp;&nbsp;→
-              </Button>
-            </Toolbar>
-          </AppBar>
+            View public site
+            <span aria-hidden="true">→</span>
+          </Link>
+        </header>
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-inset-relaxed py-inset-loose md:px-inset-xl md:py-inset-xl">
           {children}
-        </Box>
-      </Box>
-    </Box>
+        </main>
+      </SidebarInset>
+    </SidebarProvider>
   );
 }

@@ -3,23 +3,21 @@
 import { useState, useCallback } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { safeHref } from "@/lib/utils";
-import Accordion from "@mui/material/Accordion";
-import AccordionDetails from "@mui/material/AccordionDetails";
-import AccordionSummary from "@mui/material/AccordionSummary";
-import Alert from "@mui/material/Alert";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Checkbox from "@mui/material/Checkbox";
-import CircularProgress from "@mui/material/CircularProgress";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import FormHelperText from "@mui/material/FormHelperText";
-import Paper from "@mui/material/Paper";
-import Snackbar from "@mui/material/Snackbar";
-import Stack from "@mui/material/Stack";
-import TextField from "@mui/material/TextField";
-import Typography from "@mui/material/Typography";
+import { toast } from "sonner";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { CheckboxField } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import {
-  MdExpandMore,
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
+  MdSync,
   MdSave,
   MdCheck,
   MdOpenInNew,
@@ -289,124 +287,146 @@ function FieldInput({
 }) {
   if (typeof value === "boolean") {
     return (
-      <Box>
-        <FormControlLabel
-          control={
-            <Checkbox
-              id={inputId}
-              checked={value}
-              onChange={(event) => onChange(event.target.checked)}
-            />
-          }
-          label={definition.label}
-        />
-        {definition.key === "public_reviewed" && (
-          <FormHelperText sx={{ ml: 4 }}>
-            Unreviewed content is hidden from the public site.
-          </FormHelperText>
-        )}
-      </Box>
+      <CheckboxField
+        id={inputId}
+        label={definition.label}
+        description={
+          definition.key === "public_reviewed"
+            ? "Unreviewed content is hidden from the public site."
+            : undefined
+        }
+        checked={value}
+        onCheckedChange={(checked) => onChange(checked)}
+      />
     );
   }
 
   if (definition.type === "array") {
     const items = Array.isArray(value) ? value : [];
     return (
-      <Box component="fieldset" sx={{ border: 0, p: 0, m: 0, minWidth: 0 }}>
-        <Typography component="legend" variant="subtitle2" sx={{ fontWeight: 600, mb: 1.5, p: 0 }}>
+      <fieldset className="m-0 min-w-0 border-0 p-0">
+        <legend className="mb-inset-relaxed p-0 text-sm font-semibold text-[var(--admin-ink)]">
           {definition.label}
-        </Typography>
-        <Stack spacing={1.5}>
+        </legend>
+        <div className="grid gap-inset-relaxed">
           {items.map((item, index) => {
             const record = item && typeof item === "object" && !Array.isArray(item)
               ? item as Record<string, unknown>
               : {};
             return (
-              <Paper key={`${inputId}-${index}`} variant="outlined" sx={{ p: 2 }}>
-                <Box sx={{ mb: 1.5, display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1.5 }}>
-                  <Typography variant="subtitle2" sx={{ fontWeight: 600 }}>
+              <div
+                key={`${inputId}-${index}`}
+                className="rounded-[12px] border border-[var(--admin-border)] bg-[var(--admin-surface)] p-inset-relaxed"
+              >
+                <div className="mb-inset-relaxed flex items-center justify-between gap-inset-relaxed">
+                  <p className="text-sm font-semibold text-[var(--admin-ink)]">
                     {definition.itemLabel ?? definition.label} {index + 1}
-                  </Typography>
+                  </p>
                   <Button
                     type="button"
-                    color="error"
+                    variant="ghost"
+                    size="sm"
                     onClick={() => onChange(items.filter((_, itemIndex) => itemIndex !== index))}
-                    sx={{ minHeight: 44 }}
+                    className="text-[var(--danger)] hover:bg-[#fef2f2] hover:text-[var(--danger)]"
                   >
                     Remove
                   </Button>
-                </Box>
-                <Stack spacing={1.5}>
+                </div>
+                <div className="grid gap-inset-relaxed">
                   {definition.itemFields?.map((itemField) => {
                     const itemInputId = `${inputId}-${index}-${itemField.key}`;
                     const itemValue = String(record[itemField.key] ?? "");
                     return (
-                      <TextField
-                        key={itemField.key}
-                        id={itemInputId}
-                        label={itemField.label}
-                        multiline={itemField.type === "textarea"}
-                        rows={itemField.type === "textarea" ? 3 : undefined}
-                        fullWidth
-                        value={itemValue}
-                        onChange={(event) => onChange(items.map((current, itemIndex) => itemIndex === index
-                          ? { ...record, [itemField.key]: event.target.value }
-                          : current))}
-                      />
+                      <div key={itemField.key} className="grid gap-stack">
+                        <Label htmlFor={itemInputId}>{itemField.label}</Label>
+                        {itemField.type === "textarea" ? (
+                          <Textarea
+                            id={itemInputId}
+                            rows={3}
+                            value={itemValue}
+                            onChange={(event) =>
+                              onChange(
+                                items.map((current, itemIndex) =>
+                                  itemIndex === index
+                                    ? { ...record, [itemField.key]: event.target.value }
+                                    : current
+                                )
+                              )
+                            }
+                          />
+                        ) : (
+                          <Input
+                            id={itemInputId}
+                            value={itemValue}
+                            onChange={(event) =>
+                              onChange(
+                                items.map((current, itemIndex) =>
+                                  itemIndex === index
+                                    ? { ...record, [itemField.key]: event.target.value }
+                                    : current
+                                )
+                              )
+                            }
+                          />
+                        )}
+                      </div>
                     );
                   })}
-                </Stack>
-              </Paper>
+                </div>
+              </div>
             );
           })}
           <Button
             type="button"
-            variant="outlined"
-            onClick={() => onChange([...items, Object.fromEntries((definition.itemFields ?? []).map(({ key }) => [key, ""]))])}
-            sx={{ minHeight: 44, alignSelf: "flex-start" }}
+            variant="outline"
+            onClick={() =>
+              onChange([
+                ...items,
+                Object.fromEntries((definition.itemFields ?? []).map(({ key }) => [key, ""])),
+              ])
+            }
+            className="justify-self-start"
           >
             {definition.addLabel ?? "Add item"}
           </Button>
-        </Stack>
-      </Box>
+        </div>
+      </fieldset>
     );
   }
 
   const strVal = String(value ?? "");
   const describedBy = urlError ? `${inputId}-error` : undefined;
-
-  if (definition.type === "textarea") {
-    return (
-      <TextField
-        id={inputId}
-        label={definition.label}
-        multiline
-        rows={Math.min(12, strVal.split("\n").length + 1)}
-        fullWidth
-        value={strVal}
-        onChange={(event) => onChange(event.target.value)}
-      />
-    );
-  }
+  const isUrl = definition.type === "url";
 
   return (
-    <>
-      <TextField
-        id={inputId}
-        label={definition.label}
-        type={definition.type === "url" ? "url" : "text"}
-        fullWidth
-        value={strVal}
-        error={Boolean(urlError)}
-        slotProps={{ htmlInput: { "aria-describedby": describedBy } }}
-        onChange={(event) => onChange(event.target.value)}
-      />
+    <div className="grid gap-stack">
+      <Label htmlFor={inputId} className="flex items-center gap-inline-tight">
+        {definition.label}
+        {isUrl && <MdOpenInNew aria-hidden="true" className="size-4 text-[var(--muted)]" />}
+      </Label>
+      {definition.type === "textarea" ? (
+        <Textarea
+          id={inputId}
+          rows={Math.min(12, strVal.split("\n").length + 1)}
+          value={strVal}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      ) : (
+        <Input
+          id={inputId}
+          type={isUrl ? "url" : "text"}
+          value={strVal}
+          aria-invalid={Boolean(urlError)}
+          aria-describedby={describedBy}
+          onChange={(event) => onChange(event.target.value)}
+        />
+      )}
       {urlError && (
-        <Alert severity="error" id={`${inputId}-error`} sx={{ mt: 1 }}>
+        <Alert variant="error" id={`${inputId}-error`}>
           {URL_FIELD_ERROR}
         </Alert>
       )}
-    </>
+    </div>
   );
 }
 
@@ -443,97 +463,89 @@ function SectionCard({
 
   return (
     <Accordion
-      expanded={open}
-      onChange={(_event, expanded) => setOpen(expanded)}
-      disableGutters
-      elevation={0}
-      sx={{ border: (theme) => `1px solid ${theme.palette.admin.border}`, borderRadius: 2, "&:before": { display: "none" } }}
+      type="single"
+      collapsible
+      value={open ? section : ""}
+      onValueChange={(value) => setOpen(value === section)}
+      className="rounded-[12px] border border-[var(--admin-border)] bg-[var(--admin-surface)]"
     >
-      <AccordionSummary
-        expandIcon={<MdExpandMore aria-hidden="true" size="1.25rem" />}
-        aria-controls={panelId}
-        id={`${panelId}-header`}
-        sx={{ px: 2.5, py: 1, minHeight: 64 }}
-      >
-        <Box sx={{ minWidth: 0, mr: 2 }}>
-          <Typography variant="subtitle2" sx={{ fontWeight: 700 }}>
-            {sectionConfig.label}
-          </Typography>
-          {sectionConfig.description && (
-            <Typography variant="caption" color="text.secondary" sx={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-              {sectionConfig.description}
-            </Typography>
-          )}
-        </Box>
-        <Box sx={{ flexGrow: 1 }} />
-        <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 600, alignSelf: "center", mr: 1 }}>
-          {fieldEntries.length} field{fieldEntries.length !== 1 ? "s" : ""}
-        </Typography>
-      </AccordionSummary>
-      <AccordionDetails id={panelId} sx={{ borderTop: (theme) => `1px solid ${theme.palette.admin.border}`, bgcolor: "#fbfcf9", px: { xs: 2.5, sm: 3 }, py: 2.5 }}>
-        <Stack spacing={2.5}>
-          {fieldEntries.map(([definition, val]) => {
-            const key = definition.key;
-            const inputId = `${panelId}-${key}`;
-            const isUrl = definition.type === "url";
-            return (
-              <Box key={key}>
-                {definition.type !== "array" && typeof val !== "boolean" && (
-                  <Typography
-                    component="label"
-                    htmlFor={inputId}
-                    variant="subtitle2"
-                    sx={{ display: "flex", alignItems: "center", gap: 0.75, fontWeight: 600, mb: 1 }}
-                  >
-                    {definition.label}
-                    {isUrl && <MdOpenInNew aria-hidden="true" size="0.85rem" color="#64748b" />}
-                  </Typography>
-                )}
+      <AccordionItem value={section} className="border-b-0">
+        <AccordionTrigger className="min-h-16 gap-inset-loose px-inset-loose py-inset-relaxed text-left hover:text-[var(--admin-ink)]">
+          <span className="grid min-w-0 gap-inline-tight text-left">
+            <span className="text-sm font-semibold text-[var(--admin-ink)]">
+              {sectionConfig.label}
+            </span>
+            {sectionConfig.description && (
+              <span className="truncate text-[13px] font-normal text-[var(--admin-muted)]">
+                {sectionConfig.description}
+              </span>
+            )}
+          </span>
+          <span className="ml-auto mr-inset shrink-0 text-[13px] font-medium normal-case text-[var(--admin-muted)]">
+            {fieldEntries.length} field{fieldEntries.length !== 1 ? "s" : ""}
+          </span>
+        </AccordionTrigger>
+        <AccordionContent
+          id={panelId}
+          contentClassName="border-t border-[var(--admin-border)] bg-[#fbfcf9] px-inset-loose py-inset-loose"
+        >
+          <div className="grid gap-inset-loose">
+            {fieldEntries.map(([definition, val]) => {
+              const key = definition.key;
+              const inputId = `${panelId}-${key}`;
+              return (
                 <FieldInput
+                  key={key}
                   inputId={inputId}
                   definition={definition}
                   value={val}
                   urlError={urlErrors[key] ? URL_FIELD_ERROR : undefined}
-                  onChange={(v) => {
-                    onFieldChange(key, v);
-                    if (isUrl) setUrlErrors((prev) => ({ ...prev, [key]: !isValidUrlField(v) }));
+                  onChange={(nextValue) => {
+                    onFieldChange(key, nextValue);
+                    if (definition.type === "url") {
+                      setUrlErrors((prev) => ({ ...prev, [key]: !isValidUrlField(nextValue) }));
+                    }
                   }}
                 />
-              </Box>
-            );
-          })}
+              );
+            })}
 
-          {/* Section-level save */}
-          <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, pt: 1 }}>
-            <Button
-              type="button"
-              variant="contained"
-              startIcon={saving ? <CircularProgress size="0.9rem" color="inherit" /> : <MdSave aria-hidden="true" size="0.9rem" />}
-              onClick={() => {
-                const invalidFields = fieldEntries
-                  .filter(([definition]) => definition.type === "url")
-                  .filter(([, value]) => !isValidUrlField(value));
-                if (invalidFields.length) {
-                  setUrlErrors(Object.fromEntries(invalidFields.map(([definition]) => [definition.key, true])));
-                  return;
-                }
-                setUrlErrors({});
-                onSave();
-              }}
-              disabled={saving}
-              sx={{ minHeight: 44 }}
-            >
-              {saving ? "Saving…" : "Save Section"}
-            </Button>
-            {saved && (
-              <Typography role="status" variant="subtitle2" sx={{ display: "inline-flex", alignItems: "center", gap: 0.5, fontWeight: 600, color: "#15803d" }}>
-                <MdCheck aria-hidden="true" size="0.9rem" />
-                Saved
-              </Typography>
-            )}
-          </Box>
-        </Stack>
-      </AccordionDetails>
+            {/* Section-level save */}
+            <div className="flex flex-wrap items-center gap-inset-relaxed pt-inset-tight">
+              <Button
+                type="button"
+                onClick={() => {
+                  const invalidFields = fieldEntries
+                    .filter(([definition]) => definition.type === "url")
+                    .filter(([, value]) => !isValidUrlField(value));
+                  if (invalidFields.length) {
+                    setUrlErrors(
+                      Object.fromEntries(invalidFields.map(([definition]) => [definition.key, true]))
+                    );
+                    return;
+                  }
+                  setUrlErrors({});
+                  onSave();
+                }}
+                disabled={saving}
+              >
+                {saving ? (
+                  <MdSync aria-hidden="true" className="animate-spin" />
+                ) : (
+                  <MdSave aria-hidden="true" />
+                )}
+                {saving ? "Saving…" : "Save Section"}
+              </Button>
+              {saved && (
+                <span role="status" className="inline-flex items-center gap-inline-tight text-sm font-semibold text-[#15803d]">
+                  <MdCheck aria-hidden="true" className="size-4" />
+                  Saved
+                </span>
+              )}
+            </div>
+          </div>
+        </AccordionContent>
+      </AccordionItem>
     </Accordion>
   );
 }
@@ -565,45 +577,43 @@ function PageGroup({
 
   return (
     <Accordion
-      defaultExpanded
-      disableGutters
-      elevation={0}
-      sx={{ bgcolor: "transparent", "&:before": { display: "none" } }}
+      type="single"
+      collapsible
+      defaultValue={page}
+      className="rounded-[16px] border border-[var(--admin-border)] bg-[var(--admin-surface)] px-inset-loose"
     >
-      <AccordionSummary
-        expandIcon={<MdExpandMore aria-hidden="true" size="1.25rem" />}
-        aria-controls={`cms-page-${page}`}
-        sx={{ px: 0, borderBottom: "1px solid #dce4dc", minHeight: 72 }}
-      >
-        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
-          <Icon aria-hidden="true" size="1.35rem" color="#016936" />
-          <Box>
-            <Typography variant="h6" sx={{ fontWeight: 600 }}>
-              {config?.label ?? formatFieldLabel(page)}
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              {sectionKeys.length} editable section{sectionKeys.length !== 1 ? "s" : ""}
-            </Typography>
-          </Box>
-        </Box>
-      </AccordionSummary>
-      <AccordionDetails id={`cms-page-${page}`} sx={{ px: 0, py: 2, pl: { md: 5 } }}>
-        <Stack spacing={1.5}>
-          {sectionKeys.map((section) => (
-            <SectionCard
-              key={section}
-              page={page}
-              section={section}
-              sectionConfig={config.sections[section]}
-              fields={(data[section] ?? {}) as Record<string, unknown>}
-              onFieldChange={(key, val) => onFieldChange(section, key, val)}
-              onSave={() => onSaveSection(section)}
-              saving={savingState[section] ?? false}
-              saved={savedState[section] ?? false}
-            />
-          ))}
-        </Stack>
-      </AccordionDetails>
+      <AccordionItem value={page} className="border-b-0">
+        <AccordionTrigger className="min-h-18 gap-inset-relaxed border-b border-[#dce4dc] px-0 py-inset-relaxed hover:text-[var(--admin-ink)]">
+          <span className="flex items-center gap-inset-relaxed">
+            <Icon aria-hidden="true" className="size-5 shrink-0 text-[var(--brand)]" />
+            <span className="grid gap-inline-tight text-left">
+              <span className="display-font text-lg font-semibold text-[var(--admin-ink)]">
+                {config?.label ?? formatFieldLabel(page)}
+              </span>
+              <span className="text-sm font-normal text-[var(--admin-muted)]">
+                {sectionKeys.length} editable section{sectionKeys.length !== 1 ? "s" : ""}
+              </span>
+            </span>
+          </span>
+        </AccordionTrigger>
+        <AccordionContent contentClassName="px-0 py-inset-relaxed md:pl-inset-xl">
+          <div className="grid gap-inset-relaxed">
+            {sectionKeys.map((section) => (
+              <SectionCard
+                key={section}
+                page={page}
+                section={section}
+                sectionConfig={config.sections[section]}
+                fields={(data[section] ?? {}) as Record<string, unknown>}
+                onFieldChange={(key, val) => onFieldChange(section, key, val)}
+                onSave={() => onSaveSection(section)}
+                saving={savingState[section] ?? false}
+                saved={savedState[section] ?? false}
+              />
+            ))}
+          </div>
+        </AccordionContent>
+      </AccordionItem>
     </Accordion>
   );
 }
@@ -640,7 +650,6 @@ export default function CMSEditor({ pages }: Props) {
   );
   const [saving, setSaving] = useState<Record<string, Record<string, boolean>>>({});
   const [saved, setSaved] = useState<Record<string, Record<string, boolean>>>({});
-  const [saveFailure, setSaveFailure] = useState<string | null>(null);
 
   const handleFieldChange = useCallback(
     (page: string, section: string, key: string, val: unknown) => {
@@ -673,6 +682,7 @@ export default function CMSEditor({ pages }: Props) {
 
       const supabase = createClient();
       const content = data[page]?.[section];
+      let didSave = false;
 
       if (content) {
         const { error } = await supabase
@@ -684,8 +694,9 @@ export default function CMSEditor({ pages }: Props) {
 
         if (error) {
           console.error("[CMS] Save failed.");
-          setSaveFailure(`Save failed: ${error.message}`);
+          toast.error("Save failed", { description: error.message });
         } else {
+          didSave = true;
           // Revalidate the public page
           try {
             const pagePath = PAGE_CONFIG[page]?.href ?? `/${page}`;
@@ -706,16 +717,19 @@ export default function CMSEditor({ pages }: Props) {
       }));
       setSaved((prev) => ({
         ...prev,
-        [page]: { ...prev[page], [section]: true },
+        [page]: { ...prev[page], [section]: didSave },
       }));
 
-      // Clear saved indicator after 3s
-      setTimeout(() => {
-        setSaved((prev) => ({
-          ...prev,
-          [page]: { ...prev[page], [section]: false },
-        }));
-      }, 3000);
+      if (didSave) {
+        toast.success("Section saved");
+        // Clear saved indicator after 3s
+        setTimeout(() => {
+          setSaved((prev) => ({
+            ...prev,
+            [page]: { ...prev[page], [section]: false },
+          }));
+        }, 3000);
+      }
     },
     [data]
   );
@@ -724,20 +738,7 @@ export default function CMSEditor({ pages }: Props) {
   const orderedPages = pageOrder.filter((p) => data[p]);
 
   return (
-    <Stack spacing={2}>
-      <Snackbar
-        open={saveFailure !== null}
-        onClose={(_event, reason) => {
-          if (reason === "clickaway") return;
-          setSaveFailure(null);
-        }}
-        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-      >
-        <Alert severity="error" onClose={() => setSaveFailure(null)} sx={{ width: "100%" }}>
-          {saveFailure}
-        </Alert>
-      </Snackbar>
-
+    <div className="grid gap-inset-loose">
       {orderedPages.map((page) => (
         <PageGroup
           key={page}
@@ -753,10 +754,10 @@ export default function CMSEditor({ pages }: Props) {
       ))}
 
       {orderedPages.length === 0 && (
-        <Alert severity="info">
+        <Alert variant="info">
           No content found. Run the seed SQL to populate initial content.
         </Alert>
       )}
-    </Stack>
+    </div>
   );
 }

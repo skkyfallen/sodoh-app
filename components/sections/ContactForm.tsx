@@ -1,15 +1,18 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent } from "react";
-import Button from "@mui/material/Button";
-import TextField from "@mui/material/TextField";
-import FormControl from "@mui/material/FormControl";
-import InputLabel from "@mui/material/InputLabel";
-import Select from "@mui/material/Select";
-import type { SelectChangeEvent } from "@mui/material/Select";
-import MenuItem from "@mui/material/MenuItem";
-import Alert from "@mui/material/Alert";
-import { sodohFieldSx, sodohPrimaryButtonSx, sodohButtonBaseSx } from "./sodoh-mui";
+import { useState, type FormEvent } from "react";
+import { Alert } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 
 type FormState = {
   name: string;
@@ -34,10 +37,8 @@ export default function ContactForm() {
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
-  const handleChange = (
-    event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement> | SelectChangeEvent<string>
-  ) => {
-    setForm((previous) => ({ ...previous, [event.target.name]: event.target.value }));
+  const updateField = <K extends keyof FormState>(field: K, value: FormState[K]) => {
+    setForm((previous) => ({ ...previous, [field]: value }));
     if (status !== "idle") setStatus("idle");
   };
 
@@ -60,124 +61,95 @@ export default function ContactForm() {
 
   return (
     <div>
-      <h2 className="display-font mb-3 text-3xl font-semibold tracking-[-0.04em] text-[var(--ink)] md:text-4xl">
+      <h2 className="display-font mb-stack text-3xl font-semibold tracking-[-0.04em] text-[var(--ink)] md:text-4xl">
         Send us a message
       </h2>
-      <p className="mb-7 max-w-[52ch] text-[15px] leading-7 text-[var(--body)]">
+      <p className="mb-inset-xl max-w-[52ch] text-[15px] leading-7 text-[var(--body)]">
         Tell us what you are looking for and our team will get back to you. Name, email address, and message are required.
       </p>
 
       {status === "success" && (
-        <Alert
-          severity="success"
-          role="status"
-          className="contact-status-message"
-          sx={{
-            mb: 3,
-            borderRadius: "12px",
-            border: "1px solid var(--border)",
-            backgroundColor: "var(--brand-soft)",
-            color: "var(--ink)",
-            fontSize: "0.875rem",
-            fontWeight: 600,
-            "& .MuiAlert-icon": { color: "var(--brand)" },
-          }}
-        >
+        <Alert variant="success" role="status" className="contact-status-message mb-inset-loose font-semibold">
           Your message was sent. We’ll be in touch as soon as we can.
         </Alert>
       )}
       {status === "error" && (
-        <Alert
-          severity="error"
-          role="alert"
-          className="contact-status-message"
-          sx={{
-            mb: 3,
-            borderRadius: "12px",
-            fontSize: "0.875rem",
-            fontWeight: 600,
-            backgroundColor: "#fef2f2",
-            color: "#991b1b",
-            border: "1px solid #fecaca",
-            "& .MuiAlert-icon": { color: "#b42323" },
-          }}
-        >
+        <Alert variant="error" role="alert" className="contact-status-message mb-inset-loose font-semibold">
           We couldn’t send your message. Please try again or email us at{" "}
           <a className="underline underline-offset-2" href="mailto:info@sodohnigerialtd.com">info@sodohnigerialtd.com</a>.
         </Alert>
       )}
 
-      <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-        <div className="grid gap-5 sm:grid-cols-2">
-          <TextField
-            id="contact-name"
-            name="name"
-            label="Name"
-            type="text"
-            autoComplete="name"
+      <form onSubmit={handleSubmit} className="flex flex-col gap-inset-loose">
+        <div className="grid gap-inset-relaxed sm:grid-cols-2">
+          <div className="grid gap-stack">
+            <Label htmlFor="contact-name">Name</Label>
+            <Input
+              id="contact-name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              required
+              value={form.name}
+              onChange={(event) => updateField("name", event.target.value)}
+              placeholder="Your full name"
+            />
+          </div>
+          <div className="grid gap-stack">
+            <Label htmlFor="contact-email">Email address</Label>
+            <Input
+              id="contact-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              required
+              value={form.email}
+              onChange={(event) => updateField("email", event.target.value)}
+              placeholder="you@example.com"
+            />
+          </div>
+        </div>
+
+        <div className="grid gap-stack">
+          <Label id="contact-subject-label" htmlFor="contact-subject">
+            What is this about?
+          </Label>
+          <Select
+            value={form.subject}
+            onValueChange={(value) => updateField("subject", value)}
+          >
+            <SelectTrigger id="contact-subject" aria-labelledby="contact-subject-label">
+              <SelectValue placeholder="Choose a subject" />
+            </SelectTrigger>
+            <SelectContent>
+              {subjects.map((subject) => (
+                <SelectItem key={subject} value={subject}>
+                  {subject}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="grid gap-stack">
+          <Label htmlFor="contact-message">Message</Label>
+          <Textarea
+            id="contact-message"
+            name="message"
             required
-            fullWidth
-            value={form.name}
-            onChange={handleChange}
-            placeholder="Your full name"
-            sx={sodohFieldSx}
-          />
-          <TextField
-            id="contact-email"
-            name="email"
-            label="Email address"
-            type="email"
-            autoComplete="email"
-            required
-            fullWidth
-            value={form.email}
-            onChange={handleChange}
-            placeholder="you@example.com"
-            sx={sodohFieldSx}
+            rows={5}
+            value={form.message}
+            onChange={(event) => updateField("message", event.target.value)}
+            placeholder="Tell us about volumes, timing, or partnership details…"
           />
         </div>
 
-        <FormControl fullWidth sx={sodohFieldSx}>
-          <InputLabel id="contact-subject-label">What is this about?</InputLabel>
-          <Select
-            labelId="contact-subject-label"
-            id="contact-subject"
-            name="subject"
-            label="What is this about?"
-            value={form.subject}
-            onChange={handleChange}
-          >
-            {subjects.map((subject) => (
-              <MenuItem key={subject} value={subject}>
-                {subject}
-              </MenuItem>
-            ))}
-          </Select>
-        </FormControl>
-
-        <TextField
-          id="contact-message"
-          name="message"
-          label="Message"
-          required
-          multiline
-          rows={5}
-          fullWidth
-          value={form.message}
-          onChange={handleChange}
-          placeholder="Tell us about volumes, timing, or partnership details…"
-          sx={sodohFieldSx}
-        />
-
         <Button
           type="submit"
+          size="lg"
           disabled={status === "loading"}
           aria-busy={status === "loading"}
-          sx={[
-            sodohButtonBaseSx,
-            sodohPrimaryButtonSx,
-            { minHeight: 48, paddingLeft: 3.5, paddingRight: 3.5, fontSize: "0.9375rem", width: { xs: "100%", sm: "auto" }, alignSelf: { xs: "stretch", sm: "flex-start" } },
-          ]}
+          className="w-full sm:w-auto sm:self-start"
         >
           {status === "loading" ? "Sending message…" : "Send message →"}
         </Button>

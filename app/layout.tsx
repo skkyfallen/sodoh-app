@@ -10,7 +10,7 @@ import {
   siteName,
   siteUrl,
 } from "@/lib/site";
-import MuiThemeProvider from "@/components/mui/MuiThemeProvider";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const bodyFont = DM_Sans({
@@ -105,7 +105,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${bodyFont.variable} ${displayFont.variable} antialiased`}>
-        <MuiThemeProvider>{children}</MuiThemeProvider>
+        {children}
+        <Toaster />
       </body>
     </html>
   );
