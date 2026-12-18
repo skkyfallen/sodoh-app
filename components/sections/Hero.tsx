@@ -29,7 +29,7 @@ export default function Hero({ hero, announcement }: Props) {
             <source type="image/avif" srcSet="/images/farmers-harvest.avif" />
             <Image
               src="/images/farmers-harvest.jpg"
-              alt="Fresh vegetables arranged for market"
+              alt="Bowls of fresh vegetables, carrots and chillies arranged for market"
               fill
               loading="eager"
               fetchPriority="high"

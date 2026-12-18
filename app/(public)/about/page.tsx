@@ -1,39 +1,33 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import AnimateIn from "@/components/ui/AnimateIn";
 import { SiteCta } from "@/components/sections/SiteCta";
 import SodohCtaButton from "@/components/sections/SodohCtaButton";
 import { getPageContent } from "@/lib/data";
 import { safeHref } from "@/lib/utils";
-import { ogImagePath, ogLocale } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import type { HeroContent } from "@/types/content";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-  title: { absolute: "About Sodoh Nigeria | Nigerian Agricultural Export Company" },
-  description: "Learn about Sodoh Nigeria Limited, a Nigerian agricultural export company, and browse the products currently listed in our catalogue.",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About Sodoh Nigeria | Nigerian Agricultural Export Company",
-    description: "Learn about Sodoh Nigeria Limited, a Nigerian agricultural export company, and browse the products currently listed in our catalogue.",
-    url: "/about",
-    siteName: "Sodoh Nigeria Limited",
-    images: [{ url: ogImagePath, width: 256, height: 161, alt: "Sodoh Nigeria Limited" }],
-    locale: ogLocale,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About Sodoh Nigeria | Nigerian Agricultural Export Company",
-    description: "Learn about Sodoh Nigeria Limited, a Nigerian agricultural export company, and browse the products currently listed in our catalogue.",
-    images: [ogImagePath],
-  },
-};
+const aboutTitle = "About Sodoh Nigeria Limited | Nigerian Agricultural Produce Supplier in Abuja";
+const aboutDescription =
+  "About Sodoh Nigeria Limited (Sodoh Nigeria Ltd), an Abuja-based supplier of Nigerian agricultural produce for local and international buyers. Browse the live catalogue and contact the team.";
+
+export const metadata = buildPageMetadata({
+  title: aboutTitle,
+  description: aboutDescription,
+  path: "/about",
+  keywords: [
+    "Sodoh Nigeria Ltd",
+    "Nigerian agricultural produce supplier Abuja",
+    "agricultural export company Nigeria",
+  ],
+});
 
 const DEFAULT_HERO: HeroContent = {
-  title: "About Sodoh Nigeria",
-  subtitle: "Sodoh Nigeria Limited is an agricultural company. Explore the product catalogue and contact our team to discuss what you are looking for.",
+  title: "About Sodoh Nigeria Limited",
+  subtitle: "Sodoh Nigeria Limited (Sodoh Nigeria Ltd) is an agricultural produce company based in Abuja, Federal Capital Territory, Nigeria. Explore the product catalogue and contact our team to discuss what you are looking for.",
   cta_primary_text: "View products",
   cta_primary_href: "/products",
   cta_secondary_text: "Contact us",
@@ -41,8 +35,8 @@ const DEFAULT_HERO: HeroContent = {
 };
 
 const DEFAULT_OPERATIONS = {
-  heading: "A place to begin",
-  body: "Browse the products currently listed on our site, then contact our team with questions about availability, volumes, or partnership enquiries. Our team can discuss the details with you before you make a decision.",
+  heading: "What Sodoh Nigeria Limited does",
+  body: "Sodoh Nigeria Limited is based in Abuja, Federal Capital Territory, Nigeria. We list Nigerian agricultural produce in our catalogue for local and international buyers.\n\nBrowse the products currently listed on our site, then contact our team with questions about availability, volumes, or partnership enquiries. Our team can discuss the details with you before you make a decision.",
 };
 
 const DEFAULT_VALUES = {
@@ -101,9 +95,15 @@ export default async function AboutPage() {
 
   return (
     <div className="page-enter">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "About Sodoh Nigeria Limited", path: "/about" },
+        ]}
+      />
       <section className="relative overflow-hidden bg-[#071a10] px-gutter-sm pb-section-md pt-section-sm sm:px-gutter-md md:px-gutter-lg md:pb-section-lg md:pt-section-md lg:px-gutter-xl">
         <div aria-hidden="true" className="hero-bg absolute inset-0">
-          <Image src="/images/produce-fields.jpg" alt="Fresh produce arranged for market" fill priority sizes="100vw" className="object-cover object-center" />
+          <Image src="/images/produce-fields.jpg" alt="Crates of fresh produce at a market" fill priority sizes="100vw" className="object-cover object-center" />
         </div>
         <div aria-hidden="true" className="absolute inset-0 bg-[#071a10]/80" />
         <div className="relative mx-auto max-w-[1440px]">
