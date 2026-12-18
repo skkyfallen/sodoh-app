@@ -1,5 +1,10 @@
+import Link from "next/link";
 import AnimateIn from "@/components/ui/AnimateIn";
 import type { Pillar } from "@/types/content";
+
+// Step titles link to the action they describe (defaults order:
+// browse → catalogue, enquire/discuss → contact).
+const pillarHrefs = ["/products", "/contact", "/contact"] as const;
 
 type Props = { pillars: Pillar[] };
 
@@ -28,7 +33,12 @@ export default function CorePillars({ pillars }: Props) {
             <AnimateIn key={pillar.id} delay={index * 0.07}>
               <article className="group grid gap-stack border-b border-[var(--border-strong)]/60 py-inset-loose transition-colors duration-300 hover:bg-[var(--surface)]/70 sm:grid-cols-[minmax(10rem,0.65fr)_1fr] sm:gap-inset-xl sm:py-inset-loose sm:px-inset-relaxed sm:-mx-inset-relaxed sm:rounded-2xl sm:hover:border-transparent">
                 <h3 className="display-font text-xl font-semibold tracking-[-0.025em] text-[var(--ink)] sm:text-2xl">
-                  {pillar.title}
+                  <Link
+                    href={pillarHrefs[Math.min(index, pillarHrefs.length - 1)]}
+                    className="underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--brand)]"
+                  >
+                    {pillar.title}
+                  </Link>
                 </h3>
                 <p className="max-w-[62ch] text-sm leading-6 text-[var(--body)] sm:text-[15px] sm:leading-7">
                   {pillar.description}

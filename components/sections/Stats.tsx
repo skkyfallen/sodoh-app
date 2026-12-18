@@ -15,7 +15,7 @@ export default function Stats({ stats }: Props) {
             Sodoh, at a glance
           </h2>
           <p className="mt-inset-relaxed max-w-[36ch] text-sm leading-6 text-white/70">
-            Figures shown here come from reviewed site content only.
+            Sodoh Nigeria Limited, sourcing agricultural produce in Nigeria.
           </p>
         </AnimateIn>
         <div>

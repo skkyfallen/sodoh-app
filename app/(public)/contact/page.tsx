@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import AnimateIn from "@/components/ui/AnimateIn";
 import { Card, CardContent } from "@/components/ui/card";
 import ContactForm from "@/components/sections/ContactForm";
@@ -8,28 +8,25 @@ import { MdLocationOn, MdCall, MdMail } from "react-icons/md";
 import { getPageContent, getFAQs } from "@/lib/data";
 import { safeHref } from "@/lib/utils";
 import type { HeroContent } from "@/types/content";
-import { email, ogImagePath, ogLocale, phone, phoneTel, siteName } from "@/lib/site";
+import { email, phone, phoneTel } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import FaqJsonLd from "@/components/seo/FaqJsonLd";
 
-export const metadata: Metadata = {
-  title: { absolute: "Contact a Nigerian Agricultural Products Supplier | Sodoh" },
-  description: "Contact Sodoh Nigeria Limited in Abuja about Nigerian agricultural products, sourcing needs, product availability, or partnership enquiries. Call or email our team.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact a Nigerian Agricultural Products Supplier | Sodoh",
-    description: "Contact Sodoh Nigeria Limited in Abuja about Nigerian agricultural products, sourcing needs, product availability, or partnership enquiries. Call or email our team.",
-    url: "/contact",
-    siteName,
-    images: [{ url: ogImagePath, width: 256, height: 161, alt: "Sodoh Nigeria Limited" }],
-    locale: ogLocale,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact a Nigerian Agricultural Products Supplier | Sodoh",
-    description: "Contact Sodoh Nigeria Limited in Abuja about Nigerian agricultural products, sourcing needs, product availability, or partnership enquiries. Call or email our team.",
-    images: [ogImagePath],
-  },
-};
+const contactTitle = "Contact Sodoh Nigeria Limited | Agricultural Produce Sourcing in Abuja";
+const contactDescription =
+  "Contact Sodoh Nigeria Limited (Sodoh Nigeria Ltd) in Abuja to source Nigerian agricultural produce. Enquire about listed products, availability and supply requirements by form, email or phone.";
+
+export const metadata = buildPageMetadata({
+  title: contactTitle,
+  description: contactDescription,
+  path: "/contact",
+  keywords: [
+    "contact Sodoh Nigeria",
+    "source agricultural produce Nigeria contact",
+    "Nigerian produce exporter contact Abuja",
+  ],
+});
 
 export const revalidate = 60;
 
@@ -43,8 +40,8 @@ export default async function ContactPage() {
 
   const storedHero = (content.hero ?? {}) as HeroContent & { public_reviewed?: boolean };
   const safeHero: HeroContent = {
-    title: "Contact Sodoh Nigeria",
-    subtitle: "Tell us what you are looking for and our team will help direct your enquiry.",
+    title: "Contact Sodoh Nigeria Limited",
+    subtitle: "Tell us what Nigerian agricultural produce you are looking for and our team will help direct your enquiry. You can also browse the product catalogue first.",
     cta_primary_text: "Send a message",
     cta_primary_href: "#contact-form",
   };
@@ -63,9 +60,17 @@ export default async function ContactPage() {
   );
   const mapQuery = typeof info?.map_query === "string" ? info.map_query : "Abuja, Nigeria";
   const mapUrl = safeHref(`https://maps.google.com/?q=${encodeURIComponent(mapQuery)}`, "https://maps.google.com/");
+  const visibleFaqs = faqs.filter((faq) => faq.public_reviewed);
 
   return (
     <div className="page-enter">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Contact Sodoh Nigeria Limited", path: "/contact" },
+        ]}
+      />
+      <FaqJsonLd faqs={visibleFaqs} />
       <section className="field-paper px-gutter-sm pb-section-md pt-section-sm sm:px-gutter-md md:px-gutter-lg md:pb-section-md md:pt-section-md lg:px-gutter-xl">
         <div className="hero-copy mx-auto max-w-[1440px]">
           <div>
@@ -97,6 +102,13 @@ export default async function ContactPage() {
           <AnimateIn variant="fade-left" delay={0.12} className="flex flex-col gap-inset-loose">
             <div>
               <h2 className="display-font text-3xl font-semibold tracking-[-0.04em] text-[var(--ink)] md:text-4xl">Contact information</h2>
+              <p className="mt-stack-tight text-sm leading-6 text-[var(--body)]">
+                Looking for a specific item?{" "}
+                <Link href="/products" className="font-semibold text-[var(--brand)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--brand-hover)]">
+                  Browse the Nigerian agricultural produce catalogue
+                </Link>{" "}
+                before you enquire.
+              </p>
               <div className="mt-inset-relaxed divide-y divide-[var(--border)] border-y border-[var(--border)]">
                 {contactDetails.length ? contactDetails.map((item) => {
                   const Icon = iconComponents[item.icon as keyof typeof iconComponents] ?? MdMail;
@@ -177,7 +189,7 @@ export default async function ContactPage() {
         </div>
       </section>
 
-      <FAQ faqs={faqs.filter((faq) => faq.public_reviewed)} />
+      <FAQ faqs={visibleFaqs} />
     </div>
   );
 }

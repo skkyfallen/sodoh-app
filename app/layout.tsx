@@ -5,8 +5,9 @@ import {
   city,
   country,
   googleSiteVerification,
-  ogImagePath,
   ogLocale,
+  siteDescription,
+  siteKeywords,
   siteName,
   siteUrl,
 } from "@/lib/site";
@@ -33,29 +34,34 @@ export const metadata: Metadata = {
     default: siteName,
     template: "%s | Sodoh Nigeria Limited",
   },
-  description:
-    "Explore Nigerian agricultural produce from Sodoh Nigeria Limited, with products for local and international buyers. Contact our Abuja team about your sourcing needs.",
+  description: siteDescription,
+  keywords: [...siteKeywords],
+  category: "Agriculture",
+  // Explicit generated 1200x630 preview (app/opengraph-image.tsx):
+  // defining openGraph here would otherwise suppress the file
+  // convention's automatic og:image tag.
   openGraph: {
     title: siteName,
-    description: "Explore Nigerian agricultural produce from Sodoh Nigeria Limited and contact our Abuja team.",
+    description: siteDescription,
     url: siteUrl,
     siteName,
-    images: [
-      {
-        url: ogImagePath,
-        width: 256,
-        height: 161,
-        alt: siteName,
-      },
-    ],
     locale: ogLocale,
     type: "website",
+    images: [
+      {
+        url: `${siteUrl}/opengraph-image`,
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Sodoh Nigeria Limited — Nigerian agricultural produce sourcing, Abuja",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteName,
-    description: "Explore Nigerian agricultural produce from Sodoh Nigeria Limited and contact our Abuja team.",
-    images: [ogImagePath],
+    description: siteDescription,
+    images: [`${siteUrl}/opengraph-image`],
   },
   robots: {
     index: true,
@@ -68,12 +74,17 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  alternates: { canonical: siteUrl },
+  alternates: {
+    canonical: siteUrl,
+    // AI-readable site summary, discoverable from every page <head>.
+    types: { "text/plain": [{ url: "/llms.txt", title: "Sodoh Nigeria Limited — llms.txt" }] },
+  },
   applicationName: siteName,
+  manifest: "/manifest.webmanifest",
   authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,
   publisher: siteName,
-  formatDetection: { telephone: true },
+  formatDetection: { telephone: true, email: true, address: true },
   other: {
     "geo.region": "NG-FC",
     "geo.placename": city,
@@ -103,7 +114,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-NG">
       <body className={`${bodyFont.variable} ${displayFont.variable} antialiased`}>
         {children}
         <Toaster />

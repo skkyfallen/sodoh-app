@@ -4,9 +4,9 @@ import { email, phone, phoneTel } from "@/lib/site";
 import { BrandMark } from "./BrandMark";
 
 const links = [
-  { label: "Our story", href: "/about" },
-  { label: "Products", href: "/products" },
-  { label: "Contact", href: "/contact" },
+  { label: "About Sodoh Nigeria Limited", href: "/about" },
+  { label: "Nigerian agricultural products", href: "/products" },
+  { label: "Contact Sodoh Nigeria", href: "/contact" },
 ];
 
 export default function Footer() {
@@ -51,7 +51,7 @@ export default function Footer() {
           <div className="flex flex-col justify-between gap-inset-xl">
             <div>
               <p className="max-w-[40ch] text-[15px] leading-7 text-white/75">
-                Explore agricultural produce from Nigeria and speak with our team about your sourcing needs.
+                Sodoh Nigeria Limited (Sodoh Nigeria Ltd) — explore agricultural produce from Nigeria and speak with our Abuja team about your sourcing needs.
               </p>
               <p className="mt-inset-relaxed inline-flex items-center gap-inline rounded-[12px] border border-white/20 px-inset py-inset-tight text-[13px] font-semibold text-white/85">
                 <span aria-hidden="true" className="size-1.5 rounded-full bg-[#7be2a6]" />

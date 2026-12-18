@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import AnimateIn from "@/components/ui/AnimateIn";
 import { SiteCta } from "@/components/sections/SiteCta";
@@ -8,28 +7,25 @@ import { ProductLedger } from "@/components/products/ProductLedger";
 import { getPageContent, getProducts, getStats, getTestimonials } from "@/lib/data";
 import { safeHref } from "@/lib/utils";
 import type { HeroContent } from "@/types/content";
-import { ogImagePath, ogLocale, siteName } from "@/lib/site";
+import { buildPageMetadata } from "@/lib/seo";
+import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import ProductsJsonLd from "@/components/seo/ProductsJsonLd";
 
-export const metadata: Metadata = {
-  title: { absolute: "Nigerian Agricultural Products for Export | Sodoh Nigeria" },
-  description: "Explore Nigerian agricultural products listed by Sodoh Nigeria Limited and contact our team about product availability, specifications, and supply requirements.",
-  alternates: { canonical: "/products" },
-  openGraph: {
-    title: "Nigerian Agricultural Products for Export | Sodoh Nigeria",
-    description: "Explore Nigerian agricultural products listed by Sodoh Nigeria Limited and contact our team about product availability, specifications, and supply requirements.",
-    url: "/products",
-    siteName,
-    images: [{ url: ogImagePath, width: 256, height: 161, alt: "Sodoh Nigeria Limited" }],
-    locale: ogLocale,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Nigerian Agricultural Products for Export | Sodoh Nigeria",
-    description: "Explore Nigerian agricultural products listed by Sodoh Nigeria Limited and contact our team about product availability, specifications, and supply requirements.",
-    images: [ogImagePath],
-  },
-};
+const productsTitle = "Nigerian Agricultural Produce for Export | Sodoh Nigeria Limited";
+const productsDescription =
+  "Source Nigerian agricultural produce with Sodoh Nigeria (Sodoh Nigeria Ltd): browse sesame seeds, palm oil and other listed products, then request a quote on availability, specifications and supply requirements.";
+
+export const metadata = buildPageMetadata({
+  title: productsTitle,
+  description: productsDescription,
+  path: "/products",
+  keywords: [
+    "buy Nigerian agricultural produce",
+    "sesame seeds supplier Nigeria",
+    "palm oil supplier Nigeria",
+    "agricultural produce catalogue Nigeria",
+  ],
+});
 
 export const revalidate = 60;
 
@@ -46,15 +42,15 @@ export default async function ProductsPage() {
 
   const storedHero = (content.hero ?? {}) as HeroContent & { public_reviewed?: boolean };
   const safeHero: HeroContent = {
-    title: "Products from Nigeria",
-    subtitle: "Browse the current catalogue and send an enquiry to discuss product availability and supply requirements.",
+    title: "Nigerian agricultural products from Sodoh Nigeria Limited",
+    subtitle: "Browse the current catalogue of Nigerian agricultural produce, then send an enquiry to discuss product availability, specifications and supply requirements.",
     cta_primary_text: "Contact us",
     cta_primary_href: "/contact",
   };
   const hero = storedHero.public_reviewed
     ? { ...safeHero, ...storedHero, title: storedHero.title || safeHero.title }
     : safeHero;
-  const gridHeading = (content.grid_heading as Record<string, string> | undefined)?.heading ?? "Current catalogue";
+  const gridHeading = (content.grid_heading as Record<string, string> | undefined)?.heading ?? "Current catalogue of Nigerian agricultural produce";
   const storedCta = (content.cta_banner ?? {}) as Record<string, unknown> & { public_reviewed?: boolean };
   const ctaBanner = storedCta.public_reviewed ? storedCta as Record<string, string> : {};
   const ctaHeading = ctaBanner.heading ?? "Looking for something specific?";
@@ -63,9 +59,16 @@ export default async function ProductsPage() {
 
   return (
     <div className="page-enter">
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", path: "/" },
+          { name: "Nigerian Agricultural Produce", path: "/products" },
+        ]}
+      />
+      <ProductsJsonLd products={publicProducts} />
       <section className="relative overflow-hidden bg-[#071a10] px-gutter-sm pb-stack-3xl pt-stack-3xl sm:px-gutter-md md:px-gutter-lg md:pb-section-md md:pt-section-sm lg:px-gutter-xl">
         <div aria-hidden="true" className="hero-bg absolute inset-0">
-          <Image src="/images/produce-fields.jpg" alt="Fresh produce arranged for market" fill priority sizes="100vw" className="object-cover object-center" />
+          <Image src="/images/produce-fields.jpg" alt="Crates of fresh produce at a market" fill priority sizes="100vw" className="object-cover object-center" />
         </div>
         <div aria-hidden="true" className="absolute inset-0 bg-[#071a10]/80" />
         <div className="relative mx-auto max-w-[1440px]">
@@ -115,7 +118,7 @@ export default async function ProductsPage() {
       </section>
 
       {(publicStats.length > 0 || approvedTestimonial) && (
-        <section aria-label={publicStats.length > 0 ? "Sodoh Nigeria in numbers" : "Approved quote"} className="border-t border-white/10 bg-[#0c2418] px-gutter-sm py-inset-xl text-white sm:px-gutter-md md:px-gutter-lg md:py-inset-xl lg:px-gutter-xl">
+        <section aria-label={publicStats.length > 0 ? "Sodoh Nigeria in numbers" : "What buyers say about Sodoh Nigeria Limited"} className="border-t border-white/10 bg-[#0c2418] px-gutter-sm py-inset-xl text-white sm:px-gutter-md md:px-gutter-lg md:py-inset-xl lg:px-gutter-xl">
           <div className="mx-auto grid max-w-[1320px] gap-inset-xl lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.72fr)] lg:items-center lg:gap-stack-3xl">
             {publicStats.length > 0 && (
               <div className="grid grid-cols-2 gap-x-inset-loose gap-y-inset-loose sm:grid-cols-3 sm:gap-x-inset-xl">
@@ -135,7 +138,6 @@ export default async function ProductsPage() {
                 <figcaption className="mt-stack-relaxed text-xs leading-5 text-white/70">
                   <span className="font-semibold text-white">{approvedTestimonial.author_name}</span>
                   {approvedTestimonial.author_role && <span> · {approvedTestimonial.author_role}</span>}
-                  <span className="ml-inline font-semibold uppercase tracking-[0.1em] text-[#a7f3d0]">Approved quote</span>
                 </figcaption>
               </figure>
             )}

@@ -29,16 +29,13 @@ export function ProductLedger({ products, showRequest = false, compact = false }
             <div className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-x-inset-relaxed gap-y-inline-tight">
                 <h3 className={`display-font font-semibold leading-tight tracking-[-0.03em] text-[var(--ink)] transition-colors group-hover:text-[var(--brand)] ${compact ? "text-2xl sm:text-3xl" : "text-[1.65rem] sm:text-4xl"}`}>
-                  {showRequest ? (
-                    product.title
-                  ) : (
-                    <Link
-                      href={`/products#product-${product.slug}`}
-                      className="rounded-md focus-visible:outline-offset-4"
-                    >
-                      {product.title}
-                    </Link>
-                  )}
+                  <Link
+                    href={`/products/${product.slug}`}
+                    aria-label={`${product.title} — view product details`}
+                    className="rounded-md focus-visible:outline-offset-4"
+                  >
+                    {product.title}
+                  </Link>
                 </h3>
                 {product.region && (
                   <span className={`font-medium text-[var(--ink)] ${compact ? "text-xs sm:text-sm" : "text-sm"}`}>{product.region}</span>
@@ -52,16 +49,21 @@ export function ProductLedger({ products, showRequest = false, compact = false }
             </div>
 
             <Link
-              href={`/products#product-${product.slug}`}
-              aria-hidden={showRequest ? undefined : true}
-              tabIndex={showRequest ? undefined : -1}
+              href={`/products/${product.slug}`}
+              aria-label={`${product.title} — view product details`}
               className={`hidden shrink-0 overflow-hidden rounded-[14px] border border-[var(--border)]/70 bg-[var(--surface-muted)] sm:block ${compact ? "w-32 md:w-40" : "w-36 md:w-48"}`}
             >
               {safeHref(product.image_url, "") ? (
                 <span className="media-zoom relative block aspect-[4/3]">
                   <Image
                     src={safeHref(product.image_url, "")}
-                    alt={product.image_alt || product.title}
+                    alt={
+                      product.image_alt
+                        ? product.region
+                          ? `${product.image_alt} — ${product.region}`
+                          : product.image_alt
+                        : product.title
+                    }
                     fill
                     sizes="200px"
                     loading="lazy"
@@ -80,8 +82,8 @@ export function ProductLedger({ products, showRequest = false, compact = false }
                 <ProductRequestButton product={product} />
               ) : (
                 <Link
-                  href={`/products#product-${product.slug}`}
-                  aria-label={`View ${product.title}`}
+                  href={`/products/${product.slug}`}
+                  aria-label={`View ${product.title} product details`}
                   className="link-arrow inline-flex min-h-11 items-center gap-inline whitespace-nowrap text-[15px] font-semibold text-[var(--brand)] hover:text-[var(--brand-hover)]"
                 >
                   View <span aria-hidden="true" className="arrow">→</span>

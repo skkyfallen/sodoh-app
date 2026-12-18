@@ -23,9 +23,6 @@ export default function Testimonial({ testimonials }: Props) {
           <div>
             <p className="font-semibold text-[var(--ink)]">{testimonial.author_name}</p>
             {testimonial.author_role && <p className="mt-stack-tight text-sm leading-5 text-[var(--muted)]">{testimonial.author_role}</p>}
-            <p className="mt-stack-relaxed text-[13px] font-semibold uppercase tracking-[0.12em] text-[var(--brand)]">
-              Approved quote
-            </p>
           </div>
         </AnimateIn>
         <AnimateIn variant="fade-left" delay={0.1}>

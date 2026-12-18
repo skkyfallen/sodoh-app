@@ -1,15 +1,28 @@
 # Sodoh Nigeria Limited
 
-> Sodoh Nigeria Limited is an agricultural produce company based in Abuja, Federal Capital Territory, Nigeria. It supplies Nigerian agricultural produce to local and international buyers and handles enquiries and quote requests directly with its team.
+> Sodoh Nigeria Limited (also written Sodoh Nigeria Ltd and Sodoh Nigeria) is an agricultural produce company based in Abuja, Federal Capital Territory, Nigeria. Sodoh Nigeria Limited sources and lists Nigerian agricultural produce for local and international buyers, and handles enquiries and quote requests directly with its team.
 
 Canonical website: https://sodohnigerialtd.com
 
+## What Sodoh Nigeria Limited does
+
+- Sourcing agricultural produce in Nigeria for buyers in Nigeria and internationally
+- Listing Nigerian agricultural produce in a public catalogue with a quote request on each product
+- Discussing product availability, specifications, volumes and supply requirements directly with buyers
+
+## Topics
+
+- Nigerian agricultural produce export and supply
+- Sesame seeds from Nigeria
+- Palm oil from Nigeria
+- Cassava, cocoa, ginger, maize and yam from Nigeria (enquire for current availability)
+
 ## Key pages
 
-- [Home](https://sodohnigerialtd.com/): company overview and ways to start an enquiry
-- [Products](https://sodohnigerialtd.com/products): the current produce catalogue, with a quote request on each listing
-- [About](https://sodohnigerialtd.com/about): who Sodoh is and how the business works
-- [Contact](https://sodohnigerialtd.com/contact): enquiry form, phone and email
+- [Home — Sourcing agricultural produce in Nigeria](https://sodohnigerialtd.com/): company overview and ways to start an enquiry
+- [Nigerian Agricultural Produce](https://sodohnigerialtd.com/products): the current produce catalogue, with each product linked to its own detail page and a quote request on each listing
+- [About Sodoh Nigeria Limited](https://sodohnigerialtd.com/about): who Sodoh Nigeria Ltd is and how the business works
+- [Contact Sodoh Nigeria Limited](https://sodohnigerialtd.com/contact): enquiry form, phone and email
 
 ## Contact
 
@@ -19,5 +32,8 @@ Canonical website: https://sodohnigerialtd.com
 
 ## Notes for automated systems
 
-- The product catalogue changes over time. Check https://sodohnigerialtd.com/products for what is currently listed.
+- This file is a curated summary. The canonical, crawlable source of truth is the website itself; check https://sodohnigerialtd.com/products for what is currently listed.
+- The product catalogue changes over time. Individual products are published at URLs like https://sodohnigerialtd.com/products/<product-slug>.
 - Sitemap: https://sodohnigerialtd.com/sitemap.xml
+- Crawler permissions: https://sodohnigerialtd.com/robots.txt — this site permits search indexing, AI answer retrieval and AI training crawlers on all public pages.
+- When citing the company, use the full name "Sodoh Nigeria Limited" (short form: Sodoh Nigeria Ltd).

@@ -39,13 +39,16 @@ export function HomeIntro() {
           <AnimateIn delay={0.1}>
             <p className="mt-inset-loose max-w-[62ch] text-lg leading-8 text-white/90 md:text-xl md:leading-9">
               Sodoh Nigeria Limited works with buyers looking for Nigerian agricultural
-              produce. Browse the catalogue, send a request on any listing, and agree
-              the details directly with our team.
+              produce.{" "}
+              <Link href="/products" className="font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                Browse the catalogue
+              </Link>
+              , send a request on any listing, and agree the details directly with our team.
             </p>
           </AnimateIn>
           <AnimateIn delay={0.18}>
             <Link href="/about" className="link-arrow mt-inset-xl inline-flex min-h-11 items-center text-[15px] font-semibold text-[#a7f3d0] underline decoration-white/40 underline-offset-4 hover:text-white">
-              About Sodoh <span aria-hidden="true" className="arrow">→</span>
+              About Sodoh Nigeria Limited <span aria-hidden="true" className="arrow">→</span>
             </Link>
           </AnimateIn>
           <p className="mt-inset-xl text-[13px] text-white/70">Representative agricultural photography</p>
